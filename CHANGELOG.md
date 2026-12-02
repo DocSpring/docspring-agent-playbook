@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- `claude-directory/`: the copy of the plugin that Anthropic's plugin directory reviews, built by
+  `scripts/build_directory_plugin`. It carries each skill script as a Markdown page the agent writes out before its
+  first use, since the directory accepts no scripts or AGENTS.md files from unverified organizations.
+
 ## 1.0.3
 
 - ui-qa-pass: the example step is now `references/example-step.md`, and it no longer reads the test user's password

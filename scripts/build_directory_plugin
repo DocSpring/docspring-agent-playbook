@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Builds claude-directory/: the copy of the plugin that Anthropic's plugin directory reviews.
+
+The directory accepts only Markdown, text, JSON, YAML and images from an organization it hasn't verified, and no
+AGENTS.md or CLAUDE.md files. So this copy carries each skill script as a Markdown page (scripts/<name>.md) that tells
+the agent to write the script out before its first use, and renames templates/AGENTS.md to templates/root-AGENTS.md.
+Everything else is copied as it is.
+
+    scripts/build_directory_plugin           # rebuild claude-directory/
+    scripts/build_directory_plugin --check   # exit 1 if claude-directory/ is out of date
+"""
+import filecmp
+import json
+import re
+import shutil
+import sys
+import tempfile
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_NAME = 'claude-directory'
+REPO_URL = 'https://github.com/DocSpring/docspring-agent-playbook/blob/main'
+
+# What the plugin needs besides its skills: the skills refer to these as "this playbook's ..."
+COPIED = ['CONFIGURE.md', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'LICENSE', 'principles', 'templates', 'guides',
+          'assets', '.claude-plugin/plugin.json']
+RENAMES = {'templates/AGENTS.md': 'templates/root-AGENTS.md'}
+ALLOWED_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.yml', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico'}
+ALLOWED_NAMES = {'LICENSE'}
+REFUSED_NAMES = {'AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md'}
+LANGUAGES = {'.py': 'python', '.mjs': 'js', '.js': 'js', '.sh': 'bash'}
+
+SKILL_NOTE = textwrap.fill(
+    'This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script '
+    '`scripts/<name>`. Before you first run one, write the code block from its page to `scripts/<name>` in this '
+    'skill\'s folder, exactly as it is, and make it executable (`chmod +x`).',
+    width=118, break_on_hyphens=False, break_long_words=False,
+) + '\n\n'
+
+
+def language(path: Path, text: str) -> str:
+    if path.suffix in LANGUAGES:
+        return LANGUAGES[path.suffix]
+    first = text.splitlines()[0] if text else ''
+    for word, lang in (('python', 'python'), ('bash', 'bash'), ('node', 'js'), ('sh', 'bash')):
+        if first.startswith('#!') and word in first:
+            return lang
+    raise SystemExit(f'{path}: no language for this script (add its suffix or shebang to LANGUAGES)')
+
+
+def script_page(rel: Path, text: str) -> str:
+    longest = max((len(m) for m in re.findall(r'`+', text)), default=0)
+    fence = '`' * max(3, longest + 1)
+    body = text if text.endswith('\n') else text + '\n'
+    return (
+        f'# scripts/{rel.name}\n\n'
+        + textwrap.fill(
+            f'Write the code block below to `scripts/{rel.name}` in this skill\'s folder, exactly as it is, and run '
+            f'`chmod +x` on it before its first use. The same file is in the repository: '
+            f'{REPO_URL}/{rel.as_posix()}',
+            width=118, break_on_hyphens=False, break_long_words=False,
+        )
+        + '\n\n'
+        f'{fence}{language(rel, text)}\n{body}{fence}\n'
+    )
+
+
+def add_skill_note(text: str) -> str:
+    match = re.match(r'(---\n.*?\n---\n)\n?', text, re.S)
+    if not match:
+        raise SystemExit('A SKILL.md with scripts has no frontmatter')
+    return match.group(1) + '\n' + SKILL_NOTE + text[match.end():]
+
+
+def rewrite(text: str) -> str:
+    for old, new in RENAMES.items():
+        text = text.replace(old, new)
+    return text
+
+
+def build(out: Path) -> None:
+    for item in COPIED:
+        src = ROOT / item
+        if not src.exists():
+            raise SystemExit(f'{src} is missing')
+        files = [src] if src.is_file() else sorted(p for p in src.rglob('*') if p.is_file())
+        for path in files:
+            rel = path.relative_to(ROOT).as_posix()
+            dest = out / RENAMES.get(rel, rel)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if path.suffix == '.md':
+                dest.write_text(rewrite(path.read_text()))
+            else:
+                shutil.copyfile(path, dest)
+
+    for skill in sorted(p for p in (ROOT / 'skills').iterdir() if p.is_dir()):
+        has_scripts = (skill / 'scripts').is_dir()
+        for path in sorted(p for p in skill.rglob('*') if p.is_file()):
+            rel = path.relative_to(ROOT)
+            if rel.parts[2] == 'scripts':
+                dest = out / rel.parent / (rel.name + '.md')
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(script_page(rel, path.read_text()))
+                continue
+            dest = out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if path.suffix == '.md':
+                text = rewrite(path.read_text())
+                if path.name == 'SKILL.md' and has_scripts:
+                    text = add_skill_note(text)
+                dest.write_text(text)
+            else:
+                shutil.copyfile(path, dest)
+
+    manifest = json.loads((out / '.claude-plugin/plugin.json').read_text())
+    if manifest['version'] != json.loads((ROOT / '.claude-plugin/plugin.json').read_text())['version']:
+        raise SystemExit('version mismatch')
+
+    for path in out.rglob('*'):
+        if not path.is_file():
+            continue
+        if path.name in REFUSED_NAMES:
+            raise SystemExit(f'{path}: the directory refuses this file name')
+        if path.suffix.lower() not in ALLOWED_SUFFIXES and path.name not in ALLOWED_NAMES:
+            raise SystemExit(f'{path}: the directory refuses this kind of file')
+
+
+def same_tree(a: Path, b: Path) -> bool:
+    cmp = filecmp.dircmp(a, b)
+    if cmp.left_only or cmp.right_only or cmp.funny_files:
+        return False
+    if filecmp.cmpfiles(a, b, cmp.common_files, shallow=False)[1:] != ([], []):
+        return False
+    return all(same_tree(a / d, b / d) for d in cmp.common_dirs)
+
+
+def main() -> None:
+    check = '--check' in sys.argv[1:]
+    target = ROOT / OUT_NAME
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / OUT_NAME
+        out.mkdir()
+        build(out)
+        if check:
+            if not target.is_dir() or not same_tree(out, target):
+                print(f'{OUT_NAME}/ is out of date: run scripts/build_directory_plugin and commit it')
+                sys.exit(1)
+            print(f'{OUT_NAME}/ is up to date')
+            return
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(out, target)
+    print(f'Built {OUT_NAME}/')
+
+
+if __name__ == '__main__':
+    main()

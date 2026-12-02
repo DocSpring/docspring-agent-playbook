@@ -38,3 +38,12 @@ public and meant to work for any stack, tracker and CI provider.
   ([guides/writing-agents-md.md](guides/writing-agents-md.md#keep-one-copy-of-the-rules)).
 - `templates/` and `principles/` must stay consistent: a rule changed in one changes in the other in the same PR. The
   reason for a rule lives once, in `principles/`; templates state the rule and link there.
+
+## Anthropic's plugin directory
+
+- The directory reviews `claude-directory/`, not the repository root: from an organization it hasn't verified it
+  accepts only Markdown, text, JSON, YAML and images, and no AGENTS.md or CLAUDE.md files. Everything else keeps
+  working from the root.
+- Never edit `claude-directory/` by hand. Run `scripts/build_directory_plugin` in every PR that changes a skill, the
+  manifests, `CONFIGURE.md`, `principles/`, `templates/` or `guides/`, and commit the result;
+  `scripts/build_directory_plugin --check` says whether it's up to date.
