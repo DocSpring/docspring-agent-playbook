@@ -28,16 +28,18 @@ repository before you adopt it.
 | --- | --- |
 | [`story-kickoff`](skills/story-kickoff/) | Starting a ticket. Investigates before any code is written: checks the ticket's claims against the code, maps callers, stored data and the contracts others rely on, and writes a plan in which every regression test states how it fails today. |
 | [`pr-review`](skills/pr-review/) | Reviewing a pull request, or your own branch before you open one. Plans focus areas, investigates them with read-only investigators, keeps every piece of evidence in a review folder, and works through the findings with you; nothing is fixed or posted until you approve it. |
-| [`second-opinion-review`](skills/second-opinion-review/) | You want an independent review from another model's CLI (Codex by default), run unattended, kept away from the first reviewer's notes, with every finding verified before you see it. |
 | [`fix-ci`](skills/fix-ci/) | CI is red or a PR has review comments. Waits for the whole pipeline, fixes every failure and valid comment in one push, resolves the threads its fixes addressed, and repeats until green. |
 | [`ui-qa-pass`](skills/ui-qa-pass/) | A branch changes what people see. QAs the changed screens in the states, themes and widths that matter for the change, fixes what it finds with before and after shots, and reports what it tested, what it didn't, and the decisions left for you. |
 | [`session-wrap-up`](skills/session-wrap-up/) | Ending a session. Re-reads the whole transcript to find everything raised but not resolved, and proposes one list with an action for each item. |
+
+This copy of the playbook, from Claude's plugin directory, leaves out `second-opinion-review`, which runs another
+agent's CLI unattended. Install the plugin from GitHub (DocSpring/docspring-agent-playbook) to get it.
 
 The skills read your tracker, code host, CI and test commands from an `## Agent workflow settings` section in your
 root AGENTS.md ([`CONFIGURE.md`](CONFIGURE.md) has the block to copy); a skill that needs a missing setting asks once.
 What the agent may do without asking is read from your base branch, so a branch or pull request can't approve its own
 pushes or comments.
-They ship worked adapters for GitHub, GitHub Actions and the Codex CLI; for other tools, write and check your own
+They ship worked adapters for GitHub and GitHub Actions; for other tools, write and check your own
 adapter.
 
 ## What the skills run and send
@@ -48,8 +50,6 @@ The skills run the tools your AGENTS.md settings name, and ship no services or t
   comments in your repository. `pr-review` posts nothing until you approve it.
 - `story-kickoff` and `session-wrap-up` use your tracker's command to read tickets, and to create or move them when
   you or the settings approve it.
-- `second-opinion-review` runs your Codex CLI, which sends the review prompt, the diff and the files Codex reads to
-  OpenAI under your Codex account.
 - `ui-qa-pass` drives a headless Chromium with Playwright against the app URL you give it. If your repository has
   no browser automation, it asks before installing a pinned Playwright version by Playwright's own guide. It signs in
   only as the test users it creates for the pass, never with your own accounts.

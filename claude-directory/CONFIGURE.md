@@ -15,8 +15,6 @@ one tool each:
   provider, write a waiter with the same contract (wait until every run on the commit has finished and the required
   ones have run, exit non-zero if any failed, can't be read or the deadline passed) and check it on a real failing run
   before you rely on it.
-- **The second-reviewer launcher** (`skills/second-opinion-review/scripts/start_review`) runs the Codex CLI. The
-  "Second reviewer" CLI setting records your choice; for another CLI, change the launcher too.
 - The pull request steps in fix-ci, pr-review and session-wrap-up use the GitHub CLI (`gh`) as their worked example. On
   another code host, fill in the "Code host" commands and check each one.
 
@@ -106,13 +104,6 @@ on, and stops to ask if it doesn't.
 - Screenshots and reports go to:
 - QA reports are published to:
 
-### Second reviewer
-- CLI:
-- Run during self-review:
-- Model and settings:
-- Access:
-- Also keep from the reviewer:
-
 ### Knowledge sources
 - Read-only sources an investigation may use:
 
@@ -182,14 +173,6 @@ permissions are one team's choices, not defaults.
 - Themes and widths to check: light and dark; 1280, 768 and 375 pixels wide
 - Screenshots and reports go to: `~/qa/<repo>/<branch>/`
 - QA reports are published to: a PR comment with images
-
-### Second reviewer
-- CLI: `codex exec`
-- Run during self-review: for critical fixes or changes needing a careful review; otherwise only when asked
-- Model and settings: recorded in the review folder
-- Access: sandboxed (the reviewer works in a separate checkout inside its output folder, and its sandbox writes
-  only there and to the temp folder; the launcher fails if that checkout changed)
-- Also keep from the reviewer: the first reviewer's review folder and session transcripts
 
 ### Knowledge sources
 - Read-only sources an investigation may use: the support inbox's MCP server, the error tracker's MCP server
