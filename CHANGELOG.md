@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5
+
+- ui-qa-pass points to Playwright's own installation guide instead of showing install commands, no longer shows
+  how to read a secret from a file, and names the test user's sign-in by placeholder.
+- `claude-directory/` has the icon at `.claude-plugin/icon.png`, and the Claude manifest links DocSpring's privacy
+  policy.
+
 ## 1.0.4
 
 - `claude-directory/`: the copy of the plugin that Anthropic's plugin directory reviews, built by

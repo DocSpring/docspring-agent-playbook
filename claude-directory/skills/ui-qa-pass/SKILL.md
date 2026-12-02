@@ -2,7 +2,7 @@
 name: ui-qa-pass
 description: Runs a branch's app locally and drives a headless browser through the screens the change touches, choosing the states, themes, widths and roles by what the change could break. Takes a screenshot of each, fixes bugs and obvious polish as it goes with before and after shots, and writes a report that leads with the decisions the user needs to make. Use when the user says "QA this", "do a QA pass", "click through every changed screen", "screenshot every state", "test it in a browser and make a report", or before asking for review of a change people can see (app screens, marketing or docs pages, emails). Not for writing or fixing the automated browser test suite.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script `scripts/<name>`.
@@ -54,8 +54,8 @@ destination, offer the options in `references/report-format.md`.
 2. Make the working folder, named after the branch and date (for example `~/qa/<repo>/<branch>-2026-01-15/`), with
    `steps/`, `screenshots/`, `report/` and `logs/` inside. Export it as `QA_DIR` before starting the stack and the
    browser.
-3. Start the stack with the command from the settings. Export any environment a feature needs first. Read secrets
-   into the environment without printing them (`export KEY="$(grep '^KEY=' .env.local | cut -d= -f2-)"`).
+3. Start the stack with the command from the settings. Export any environment a feature needs first, the way the
+   repo's setup docs say, and never print a secret's value.
 4. Create test users with the repo's seed or test-user script, one credentials file per user inside `QA_DIR`. Make a
    new user whenever a state needs a fresh account (onboarding, an empty list). Never paste the credentials into
    chats, PRs, tickets or notes.
@@ -82,12 +82,11 @@ shot. Use the browser automation your harness or repo already has (Playwright, P
 the repo has nothing, `scripts/run_step.mjs` in this skill is a short Playwright example to copy and adapt.
 
 Installing Playwright adds a dependency to the repository (and a `package.json`, if it has none) and downloads a
-Chromium build, so show the user the install command and ask before running it. Pin an exact version that has been out
-for a while; `npx playwright install` then fetches the browser build that version expects. After copying the runner
-to `scripts/qa/` in your repo:
+Chromium build, so ask the user before installing it, and follow Playwright's own installation guide
+(https://playwright.dev/docs/intro). Pin an exact version that has been out for a while, and install the browser build
+that version expects. After copying the runner to `scripts/qa/` in your repo:
 
 ```bash
-npm install --save-dev --save-exact playwright@1.64.1 && npx playwright install chromium   # once, after a yes
 export QA_BASE_URL=http://localhost:3000 QA_DIR=~/qa/myapp/my-branch-2026-01-15
 node scripts/qa/run_step.mjs "$QA_DIR/steps/settings.mjs"                 # the "before" shots
 QA_SUFFIX=R2 node scripts/qa/run_step.mjs "$QA_DIR/steps/settings.mjs"    # the "after" shots, as <name>-R2.png

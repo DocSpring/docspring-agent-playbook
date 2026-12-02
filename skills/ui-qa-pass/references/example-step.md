@@ -33,9 +33,9 @@ export default async function (page, qa) {
 
 ## Signing in
 
-Sign in once per test user, in a step of your own that fills the app's sign-in form with the email and password from
-that user's credentials file in `QA_DIR` (the ones the repo's test-user script made in "Before you start"). Read them
-inside the step, never print or return them, and never copy them into a step outside `QA_DIR`. Use only the test
-users you created for this pass, never a real person's account. The runner's profile then keeps the session for the
+Sign in once per test user, in a step of your own that fills the app's sign-in form as that test user (the ones the
+repo's test-user script made in "Before you start", for example `TEST_USER_EMAIL` and `TEST_USER_PASSWORD`). Never
+print or return them, and keep that step inside `QA_DIR`. Use only the test users you created for this pass, never a
+real person's account. The runner's profile then keeps the session for the
 other steps. For a second user, open a fresh context in the step (`qa.newContext()`) and sign in there: it starts with
 no cookies on every run, so that step signs in each time, and the first user's session stays where it is.
