@@ -74,8 +74,9 @@ system bundle.
 
 No inline `on*` handlers. Inline scripts carry the request's nonce. Serialize values into scripts with an escaper that
 neutralizes `<`, `>` and `&`, and escape interpolations in translations that hold HTML. Code that runs on customers'
-pages works under their strict policies too: no `eval`, and no `<style>` elements or `style` attributes built into HTML
-strings. Note where your test environment hides violations, so a passing test isn't taken as proof.
+pages works under their strict policies too: it never turns strings into code, and builds no `<style>` elements or
+`style` attributes into HTML strings. Note where your test environment hides violations, so a passing test isn't taken
+as proof.
 
 **How to enforce it:** A CI check that rejects inline handlers in templates, and a browser test that loads each embed
 on a page with a strict policy and fails on any violation report.
