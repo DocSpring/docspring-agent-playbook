@@ -113,6 +113,9 @@ def build(out: Path) -> None:
             else:
                 shutil.copyfile(path, dest)
 
+    # Anthropic's directory looks for the listing's icon here
+    shutil.copyfile(ROOT / 'assets/icon.png', out / '.claude-plugin/icon.png')
+
     manifest = json.loads((out / '.claude-plugin/plugin.json').read_text())
     if manifest['version'] != json.loads((ROOT / '.claude-plugin/plugin.json').read_text())['version']:
         raise SystemExit('version mismatch')
