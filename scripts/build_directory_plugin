@@ -31,6 +31,29 @@ ALLOWED_NAMES = {'LICENSE'}
 REFUSED_NAMES = {'AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md'}
 LANGUAGES = {'.py': 'python', '.mjs': 'js', '.js': 'js', '.sh': 'bash'}
 
+# The directory refuses a plugin that starts another agent with its approval prompts off, which is how
+# second-opinion-review runs its reviewer unattended. This copy leaves the skill out, and these edits take it out of
+# the pages that describe it. Each pattern must match, so a change to the source text fails the build.
+EXCLUDED_SKILLS = {'second-opinion-review'}
+EXCLUDED_NOTE = (
+    'This copy of the playbook, from Claude\'s plugin directory, leaves out `second-opinion-review`, which runs '
+    'another agent\'s CLI unattended. Install the plugin from GitHub (DocSpring/docspring-agent-playbook) to get it.'
+)
+DIRECTORY_EDITS = {
+    'README.md': [
+        (r'^\| \[`second-opinion-review`\].*\n', ''),
+        (r'^- `second-opinion-review` runs your Codex CLI.*\n(?:  .*\n)*', ''),
+        (r'(^\| \[`session-wrap-up`\].*\n)\n',
+         lambda m: m.group(1) + '\n' + textwrap.fill(EXCLUDED_NOTE, width=118, break_on_hyphens=False,
+                                                     break_long_words=False) + '\n\n'),
+        (r'GitHub, GitHub Actions and the Codex CLI;', 'GitHub and GitHub Actions;'),
+    ],
+    'CONFIGURE.md': [
+        (r'^- \*\*The second-reviewer launcher\*\*.*\n(?:  .*\n)*', ''),
+        (r'^### Second reviewer\n(?:(?!###).*\n)*', ''),
+    ],
+}
+
 SKILL_NOTE = textwrap.fill(
     'This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script '
     '`scripts/<name>`. Before you first run one, write the code block from its page to `scripts/<name>` in this '
@@ -79,6 +102,14 @@ def rewrite(text: str) -> str:
     return text
 
 
+def directory_edits(rel: str, text: str) -> str:
+    for pattern, replacement in DIRECTORY_EDITS.get(rel, []):
+        text, count = re.subn(pattern, replacement, text, flags=re.M)
+        if count == 0:
+            raise SystemExit(f'{rel}: no match for {pattern!r} (update DIRECTORY_EDITS)')
+    return text
+
+
 def build(out: Path) -> None:
     for item in COPIED:
         src = ROOT / item
@@ -90,11 +121,11 @@ def build(out: Path) -> None:
             dest = out / RENAMES.get(rel, rel)
             dest.parent.mkdir(parents=True, exist_ok=True)
             if path.suffix == '.md':
-                dest.write_text(rewrite(path.read_text()))
+                dest.write_text(rewrite(directory_edits(rel, path.read_text())))
             else:
                 shutil.copyfile(path, dest)
 
-    for skill in sorted(p for p in (ROOT / 'skills').iterdir() if p.is_dir()):
+    for skill in sorted(p for p in (ROOT / 'skills').iterdir() if p.is_dir() and p.name not in EXCLUDED_SKILLS):
         has_scripts = (skill / 'scripts').is_dir()
         for path in sorted(p for p in skill.rglob('*') if p.is_file()):
             rel = path.relative_to(ROOT)

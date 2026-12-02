@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- `claude-directory/` leaves out second-opinion-review: Anthropic's plugin directory refuses a plugin that starts
+  another agent with its approval prompts off. The README there says to install from GitHub to get it.
+
 ## 1.0.5
 
 - ui-qa-pass points to Playwright's own installation guide instead of showing install commands, no longer shows
