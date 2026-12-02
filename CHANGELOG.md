@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- ui-qa-pass: the example step is now `references/example-step.md`, and it no longer reads the test user's password
+  file itself; the reference says how to sign in as a test user in a step of your own.
+
 ## 1.0.2
 
 - The skills read "What the agent may do without asking" from the base branch's AGENTS.md, not the checkout, so a
