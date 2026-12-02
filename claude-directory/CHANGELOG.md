@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7
+
+- The strict CSP rule in `principles/untrusted-input.md` and `templates/nested/ui.md` now says "never turns strings
+  into code": Anthropic's plugin directory read its old wording as a download-and-run command.
+
 ## 1.0.6
 
 - `claude-directory/` leaves out second-opinion-review: Anthropic's plugin directory refuses a plugin that starts
@@ -9,7 +14,7 @@
 
 - ui-qa-pass points to Playwright's own installation guide instead of showing install commands, no longer shows
   how to read a secret from a file, and names the test user's sign-in by placeholder.
-- `claude-directory/` has the icon at `.claude-plugin/icon.png`, and the Claude manifest links DocSpring's privacy
+- `claude-directory/` has the listing's icon, and the Claude manifest links DocSpring's privacy
   policy.
 
 ## 1.0.4

@@ -58,8 +58,8 @@ is meant to be expressive; follow yours and delete this section.>
   break on a backslash.
 - **Translations that hold HTML escape their interpolated values.** Mark the translation as HTML by its key (for
   example, in Rails, a key ending in `_html`); never mark a translated string safe as a whole.
-- <If you ship code that runs on customers' pages:> **it works under their strict CSPs.** No `eval`, and no
-  `<style>` elements or `style` attributes in HTML strings.
+- <If you ship code that runs on customers' pages:> **it works under their strict CSPs.** It never turns strings into
+  code, and builds no `<style>` elements or `style` attributes into HTML strings.
   (enforced by: <a browser test that loads each embed under a strict policy>)
 
 ## Templates
