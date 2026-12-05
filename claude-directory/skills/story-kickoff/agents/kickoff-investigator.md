@@ -56,18 +56,23 @@ Return this, filled in:
 # <Area ID>: <title>
 
 ## Result
+
 Status: ready | blocked | incomplete
 Investigated: <HEAD sha>, uncommitted changes included: yes | no
 Comparison base: <sha>
 
 ## Coverage
+
 - <what you examined>
 
 ## Ticket claims checked
+
 - <claim>: holds | wrong | partly (evidence)
 
 ## Findings
+
 ### <Area ID>-F<NN>: <title>
+
 Kind: root-cause | blast-radius | data | contract | test-plan | risk | scope-question
 Confidence: high | medium | low
 What: <the fact or problem>
@@ -75,15 +80,19 @@ Evidence: `path:line`, commits, ticket or support-conversation IDs
 Implication for the implementation: <what the plan must do or decide>
 
 ## Design inputs
+
 - <constraints, options with their trade-offs, things the plan must include>
 
 ## Proposed verification
+
 - <tests or commands the coordinator should run, and what each should show before and after the fix>
 
 ## Out-of-area concerns
+
 - <one line each, for the coordinator>
 
 ## Limitations
+
 - <what you didn't check>
 ```
 

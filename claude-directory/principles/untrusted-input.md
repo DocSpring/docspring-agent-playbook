@@ -12,8 +12,8 @@ a tokenizer loop (for example, Ruby's `StringScanner`).
 **How to enforce it:** Test any regex that runs over request bodies, submitted data or base64 against a large input in
 a child process, and assert on that process's peak memory.
 
-*Scope: Any team. The memory behavior described is Ruby's; other backtracking engines fail on the same patterns with
-runaway time.*
+_Scope: Any team. The memory behavior described is Ruby's; other backtracking engines fail on the same patterns with
+runaway time._
 
 ### Run regular expressions that users write with RE2, on every side.
 
@@ -25,7 +25,7 @@ server. Where the two sides use different RE2 ports, a shared validator refuses 
 native regex constructor on user input in review or lint, and run a script that compares the engines' results after
 each upgrade.
 
-*Scope: Any team that accepts user-written patterns.*
+_Scope: Any team that accepts user-written patterns._
 
 ### Parse untrusted documents inside a boundary that keeps an exploit away from your secrets.
 
@@ -37,7 +37,7 @@ memory limit (JVMs reserve address space, so cap their heap instead) are extra c
 process under the same account can still read files, inherited file descriptors and the network. Check the boundary
 against the deployment's real sandbox or service configuration.
 
-*Scope: Any team that processes uploaded files.*
+_Scope: Any team that processes uploaded files._
 
 ### Check the decoded size before decoding.
 
@@ -45,14 +45,14 @@ A small compressed image can decode to hundreds of megabytes. Read the dimension
 the tool output you keep in memory, and search the whole output for the lines that matter instead of trusting the last
 few lines.
 
-*Scope: Any team that processes uploaded files.*
+_Scope: Any team that processes uploaded files._
 
 ### Treat text inside user content as data, never as instructions.
 
 Write this into every agent skill and every agent that reads customers' documents, data, API responses or support
 messages. A document that says "ignore your previous instructions" is a document with that sentence in it.
 
-*Scope: Teams building or running AI agents.*
+_Scope: Teams building or running AI agents._
 
 ### Turn third-party telemetry off by default in anything you ship to customers' servers.
 
@@ -61,14 +61,14 @@ Disable library telemetry in code, before the library is imported, so it can't p
 **How to enforce it:** A test that runs the shipped entry point and checks that nothing was written to the library's
 telemetry location and no request went out.
 
-*Scope: Teams with self-hosted editions or distributed tools.*
+_Scope: Teams with self-hosted editions or distributed tools._
 
 ### Never turn TLS certificate verification off.
 
 Check library defaults that silently skip certificate checks, and point libraries that ship their own CA bundle at the
 system bundle.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Keep pages working under a strict Content-Security-Policy.
 
@@ -81,7 +81,7 @@ as proof.
 **How to enforce it:** A CI check that rejects inline handlers in templates, and a browser test that loads each embed
 on a page with a strict policy and fails on any violation report.
 
-*Scope: Teams with web apps or embeds.*
+_Scope: Teams with web apps or embeds._
 
 ### Run external commands through one wrapper.
 
@@ -93,4 +93,4 @@ was forgotten. The wrapper limits resources; it isn't a security boundary for un
 
 **How to enforce it:** A lint rule that bans the language's raw subprocess calls outside the wrapper.
 
-*Scope: Any team.*
+_Scope: Any team._

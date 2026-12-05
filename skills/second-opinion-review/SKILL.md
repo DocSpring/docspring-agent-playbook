@@ -2,7 +2,7 @@
 name: second-opinion-review
 description: Runs an independent second code review of a committed branch or pull request with another agent's CLI (the Codex CLI is the worked example) unattended in the background. It keeps the second reviewer away from the first reviewer's notes, checks that it left the repository unchanged, then verifies each of its findings against the code before presenting them. Use when the user asks for a second opinion, an independent or impartial review, another model's review, "get Codex to review this", or before pushing a critical fix or a change that needs a careful review. Not for doing your own review of a PR (pr-review) or for fixing failing CI and review comments (fix-ci).
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Second-opinion review

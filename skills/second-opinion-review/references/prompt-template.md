@@ -91,6 +91,7 @@ second opinion, so form your own view from the code.
    expose data: report those even when the case is rare. Other inputs constructed by hand that no real user or system
    produces aren't findings. A real problem in code the branch didn't touch goes under **Found, not in this change**
    with a recommended next step, never under **Checked and fine**.
+
 3. **Investigate** each area and write `{{OUT}}/areas/A01-<slug>.md`, `A02-<slug>.md` and so on: the questions, what
    you read and ran (commands and output), candidate findings (`A01-F01`, ...), counterevidence and limitations. Say
    for each candidate whether this branch introduced it or it was already there.

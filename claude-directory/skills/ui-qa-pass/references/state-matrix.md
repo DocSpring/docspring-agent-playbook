@@ -14,17 +14,17 @@ you tested and its gaps in the report.
 
 ## 2. States for each screen
 
-| State | Examples | What tends to go wrong |
-| --- | --- | --- |
-| Empty | No records yet, a new account, a search with no results | Missing empty message, a table header with nothing under it, a call to action that leads nowhere |
-| Loading or in progress | A spinner, a queued job, a file uploading | Layout jumps when content arrives, a spinner that never stops, buttons left clickable |
-| Done | Success message, the new record in the list | Stale counts, a success message that stays forever |
-| Failed | Server error, validation error, network failure, timeout | Raw error text, a form that loses what the person typed, no way to retry |
-| Disabled | No permission, a read-only record, a plan or feature limit | A control that looks enabled, a control whose value doesn't match the effective setting |
-| Limits | Maximum length, maximum items, quota reached, rate limit hit | Text cut off without a hint, a limit message that names the wrong number |
-| Long text | Long names, long words with no break points (URLs, email addresses, commands, IDs), translated copy if you ship other languages | Overflow out of cards and table cells, buttons pushed off screen |
-| Many items | Hundreds of rows, a long dropdown, deep nesting | Missing pagination or scroll, slow rendering, sticky headers that cover content |
-| Who is looking | Signed out, the owner, another member, a different role if the app has roles | A visitor seeing an owner's data, or an owner missing a control |
+| State                  | Examples                                                                                                                        | What tends to go wrong                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Empty                  | No records yet, a new account, a search with no results                                                                         | Missing empty message, a table header with nothing under it, a call to action that leads nowhere |
+| Loading or in progress | A spinner, a queued job, a file uploading                                                                                       | Layout jumps when content arrives, a spinner that never stops, buttons left clickable            |
+| Done                   | Success message, the new record in the list                                                                                     | Stale counts, a success message that stays forever                                               |
+| Failed                 | Server error, validation error, network failure, timeout                                                                        | Raw error text, a form that loses what the person typed, no way to retry                         |
+| Disabled               | No permission, a read-only record, a plan or feature limit                                                                      | A control that looks enabled, a control whose value doesn't match the effective setting          |
+| Limits                 | Maximum length, maximum items, quota reached, rate limit hit                                                                    | Text cut off without a hint, a limit message that names the wrong number                         |
+| Long text              | Long names, long words with no break points (URLs, email addresses, commands, IDs), translated copy if you ship other languages | Overflow out of cards and table cells, buttons pushed off screen                                 |
+| Many items             | Hundreds of rows, a long dropdown, deep nesting                                                                                 | Missing pagination or scroll, slow rendering, sticky headers that cover content                  |
+| Who is looking         | Signed out, the owner, another member, a different role if the app has roles                                                    | A visitor seeing an owner's data, or an owner missing a control                                  |
 
 ## 3. Paths through each flow
 
@@ -46,14 +46,14 @@ browser emulates the operating system's setting; if the app also stores the pers
 
 ## 5. Widths
 
-| Width (CSS px) | Why |
-| --- | --- |
-| 1440 x 900 | Desktop, the default |
-| 1024 | Screens with side-by-side panes (a preview beside an editor, a sidebar beside a form), with each pane's panels open. Panes that look right at 1440 get squeezed, headings wrap, and an empty column can take another pane's width. |
-| 768 | Tablet |
-| 390 | Phone |
-| 320 | Anywhere a long word can overflow (a command or URL in a copy field) |
-| 667 x 375 | A phone held sideways, for anything drawn once it scrolls into view: it can be taller than two screens |
+| Width (CSS px) | Why                                                                                                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1440 x 900     | Desktop, the default                                                                                                                                                                                                               |
+| 1024           | Screens with side-by-side panes (a preview beside an editor, a sidebar beside a form), with each pane's panels open. Panes that look right at 1440 get squeezed, headings wrap, and an empty column can take another pane's width. |
+| 768            | Tablet                                                                                                                                                                                                                             |
+| 390            | Phone                                                                                                                                                                                                                              |
+| 320            | Anywhere a long word can overflow (a command or URL in a copy field)                                                                                                                                                               |
+| 667 x 375      | A phone held sideways, for anything drawn once it scrolls into view: it can be taller than two screens                                                                                                                             |
 
 Pick the widths where the change could look different: the default desktop width always, the narrower ones when the
 layout is responsive or has panes, and 320 wherever a long word appears. A copy change needs the width where its text
@@ -91,8 +91,8 @@ Keep it in `QA_DIR/findings.md` as you go, one row per finding. Give each area a
 flow) and number its findings (A1, A2, B1), so the user can answer "B2: go with your recommendation".
 
 ```markdown
-| ID | Screen and state | Width, theme | What's wrong | Before | After | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| A1 | Settings, save failed | 390, dark | Error text overflows the card | a1-before.png | a1-after-R2.png | Fixed |
-| A2 | Settings, empty | 1440, light | Empty message says "No items"; "No API keys yet" is clearer | a2-before.png | | Decision |
+| ID  | Screen and state      | Width, theme | What's wrong                                                | Before        | After           | Status   |
+| --- | --------------------- | ------------ | ----------------------------------------------------------- | ------------- | --------------- | -------- |
+| A1  | Settings, save failed | 390, dark    | Error text overflows the card                               | a1-before.png | a1-after-R2.png | Fixed    |
+| A2  | Settings, empty       | 1440, light  | Empty message says "No items"; "No API keys yet" is clearer | a2-before.png |                 | Decision |
 ```

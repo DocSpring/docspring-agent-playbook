@@ -8,7 +8,7 @@ commit to main either: autofix jobs only check there.
 **How to enforce it:** Branch protection on main, without admin bypass for routine work. Remember that agents push with
 a person's credentials, so a person who can bypass protection gives their agents the same power: say it in AGENTS.md.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Test the exact revision you deploy.
 
@@ -22,7 +22,7 @@ through a queue, and release jobs refuse a branch that is behind main.
 **When this doesn't fit:** you merge before deploying, use release branches or promote a built artifact between
 environments. Then test the merge result or the artifact you promote, and record who may merge and who may deploy.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Rebase onto main; never merge main into a branch.
 
@@ -37,7 +37,7 @@ after a fetch won't stop a push that drops them.
 **When this doesn't fit:** release branches, where fixes are merged or cherry-picked between lines. Then test each
 line's result before it ships.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Every pull request gets an AI code review, recorded in one line.
 
@@ -52,7 +52,7 @@ round:
 The full notes stay in the reviewer's own files. Pull requests that change only dev tooling, developer docs or CI speed
 can skip it.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Read authorization from outside the change.
 
@@ -61,7 +61,7 @@ never from the branch under test. Otherwise a pull request can approve itself by
 any check a change can switch off: an intended exception goes through your normal review and leaves a record, never
 through something the change itself contains.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### If your policy requires signed commits, give agents their own credential.
 
@@ -73,7 +73,7 @@ the agent can't sign, it leaves the work uncommitted and says so. Merge pull req
 **How to enforce it:** A CI check that verifies every commit on the branch against the list of allowed signers (read
 from the default branch), and the same check in a pre-push hook.
 
-*Scope: Teams whose change-management policy requires signed commits.*
+_Scope: Teams whose change-management policy requires signed commits._
 
 ### Dependency update pull requests deploy as they are.
 
@@ -82,7 +82,7 @@ flow where a person re-signs or re-pushes them. Never disable a dependency's upd
 code, or leave the pull request open, since disabling also stops its security updates. Hold back routine updates with
 an approval step that security updates skip.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Give each parallel task its own checkout and its own mutable services.
 
@@ -95,7 +95,7 @@ on main, so one branch's tables don't leak into another's schema dump.
 **When this doesn't fit:** stateless tools, or containers and remote environments that already isolate each task. Then
 use your normal checkout workflow.
 
-*Scope: Any team that runs agents in parallel.*
+_Scope: Any team that runs agents in parallel._
 
 ### Never use `git stash` in a worktree.
 
@@ -104,7 +104,7 @@ its worktree, or yours can take theirs. To set changes aside, make a local WIP c
 (`git add -A && git commit -m WIP`, later `git reset HEAD~1`), which keeps staged, untracked and binary changes too. To
 run a test against the old code, copy your file aside and restore the old one with `git show HEAD:<path> > <path>`.
 
-*Scope: Any team that runs agents in parallel.*
+_Scope: Any team that runs agents in parallel._
 
 ### Name only the pull request's own ticket in commits and pull requests.
 
@@ -112,21 +112,21 @@ Tracker integrations attach the pull request to every ticket ID they find and mo
 Write other tickets in a form the integration doesn't parse ("ticket 1234" instead of the ID format). A pull request
 that fixes several tickets owns all of them: each commit names its own ticket, and the body lists them all.
 
-*Scope: Any team using a tracker integration.*
+_Scope: Any team using a tracker integration._
 
 ### Keep the pull request description current.
 
 When later commits change what the description says, rewrite it, after reading the current body. Write bodies to a file
 and pass it with `--body-file`, so the shell doesn't run anything inside them.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Post QA results as a pull request comment.
 
 Give the date, the commit or release, what passed and what wasn't tested. No secrets or customer data. The pull request
 is the record of the change, and a QA result anywhere else is lost.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Change docs, skills and release notes in the pull request that changes the behavior.
 
@@ -136,7 +136,7 @@ customers who upgrade on their own all change with the code. Write release-note 
 When docs and behavior disagree, find the intended contract. Fix wrong docs straight away. Build the missing behavior
 only when the task's scope covers it; otherwise describe the current limitation accurately and record the gap.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Ship new features without a feature flag.
 
@@ -148,4 +148,4 @@ install without it keeps working, is configuration, not a rollout flag.
 **When this doesn't fit:** the change writes data or calls external systems that a rollback can't undo, or your deploys
 are slow or rare. Then use a flag with an owner, tests for both states, and a removal date.
 
-*Scope: Teams that deploy continuously.*
+_Scope: Teams that deploy continuously._

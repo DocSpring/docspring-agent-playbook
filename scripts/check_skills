@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Checks what agents and plugin directories read from this repository.
+
+- Each skill's SKILL.md has frontmatter with `name` (its folder's name), a `description` under 1,024 characters and
+  `metadata.version`.
+- Every plugin manifest has the same name and version, and CHANGELOG.md's newest entry is that version.
+- Every script a skill ships is executable and starts with `#!`.
+
+    scripts/check_skills   # exit 1 and list the problems
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFESTS = ['plugin.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json', 'gemini-extension.json']
+MAX_DESCRIPTION = 1024
+
+
+def unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+        return value[1:-1]
+    return value
+
+
+def frontmatter(text):
+    """The top-level and `metadata:` keys of a SKILL.md's frontmatter, as {key: value}. Nested keys are 'metadata.x'.
+
+    Reads the YAML that skills use: plain or quoted scalars, block scalars (`>-`, `|`) and one level of nesting.
+    """
+    match = re.match(r'---\r?\n(.*?)\r?\n---\r?\n', text, re.S)
+    if not match:
+        return None
+    fields = {}
+    parent = None
+    block = None  # The key whose block scalar's lines are being read
+    for line in match.group(1).splitlines():
+        indent = len(line) - len(line.lstrip())
+        if block and (indent > block[1] or not line.strip()):
+            fields[block[0]] = (fields[block[0]] + ' ' + line.strip()).strip()
+            continue
+        block = None
+        nested = re.match(r'(\s+)([\w-]+):\s*(.*)', line)
+        top = re.match(r'([\w-]+):\s*(.*)', line)
+        if nested and parent:
+            key, value, indent = f'{parent}.{nested.group(2)}', nested.group(3), len(nested.group(1))
+        elif top:
+            key, value, indent = top.group(1), top.group(2), 0
+            parent = key if not value.strip() else None
+        else:
+            continue
+        if re.fullmatch(r'[>|][+-]?', value.strip()):
+            fields[key] = ''
+            block = (key, indent)
+        else:
+            fields[key] = unquote(value)
+    return fields
+
+
+def skill_problems():
+    problems = []
+    for skill_md in sorted(ROOT.glob('skills/*/SKILL.md')):
+        folder = skill_md.parent.name
+        fields = frontmatter(skill_md.read_text())
+        where = skill_md.relative_to(ROOT)
+        if fields is None:
+            problems.append(f'{where}: no frontmatter')
+            continue
+        if fields.get('name') != folder:
+            problems.append(f'{where}: name is {fields.get("name")!r}, not its folder {folder!r}')
+        description = fields.get('description', '')
+        if not description:
+            problems.append(f'{where}: no description')
+        elif len(description) >= MAX_DESCRIPTION:
+            problems.append(
+                f'{where}: description is {len(description)} characters, the limit is {MAX_DESCRIPTION - 1}'
+            )
+        if not re.fullmatch(r'\d+\.\d+\.\d+', fields.get('metadata.version', '')):
+            problems.append(f'{where}: no metadata.version (semver)')
+        for script in sorted(p for p in (skill_md.parent / 'scripts').glob('*') if p.is_file()):
+            if not os.access(script, os.X_OK) or not script.read_bytes().startswith(b'#!'):
+                problems.append(f'{script.relative_to(ROOT)}: a skill script must be executable and start with #!')
+    return problems
+
+
+def version_problems():
+    problems = []
+    found = {}
+    for path in MANIFESTS:
+        manifest = json.loads((ROOT / path).read_text())
+        found[path] = (manifest['name'], manifest['version'])
+    marketplace = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())
+    for plugin in marketplace['plugins']:
+        found[f'.claude-plugin/marketplace.json ({plugin["name"]})'] = (plugin['name'], plugin['version'])
+    if len(set(found.values())) > 1:
+        listed = ', '.join(f'{path}: {name} {version}' for path, (name, version) in found.items())
+        problems.append(f'the manifests disagree on the name or version: {listed}')
+    version = found['plugin.json'][1]
+    newest = re.search(r'^## (\S+)', (ROOT / 'CHANGELOG.md').read_text(), re.M)
+    if not newest or newest.group(1) != version:
+        problems.append(f'CHANGELOG.md has no entry for {version} at the top')
+    return problems
+
+
+def main():
+    problems = skill_problems() + version_problems()
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == '__main__':
+    main()

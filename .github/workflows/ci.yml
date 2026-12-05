@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - name: claude-directory/ is up to date
+        run: scripts/build_directory_plugin --check
+      - name: Skills and manifests
+        run: scripts/check_skills
+      - name: Ruff
+        run: ruff check --output-format=github .
+      - name: oxlint
+        run: oxlint --deny-warnings .
+      - name: Spelling
+        run: typos
+      - name: Secrets
+        run: betterleaks git --redact --no-banner .
+      - name: Workflows
+        run: |
+          actionlint
+          zizmor --format=github .github/workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Links
+        run: lychee --no-progress --config lychee.toml .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

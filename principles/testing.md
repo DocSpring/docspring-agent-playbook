@@ -7,14 +7,14 @@ number, check the output names the example you meant: some runners pick the near
 which may be the one above. To test an N+1 fix, create at least two records, each with its own associated record
 (query cache hits don't count), then remove the preload and check the test fails.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Prove a failure isn't yours by rerunning it on main with the same seed.
 
 Rerun the failing test with the same random seed on main, or on your branch's parent commit, before blaming or
 dismissing your change. Treat CI as the authority when local and CI results disagree.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Make the suite enforce what production cares about.
 
@@ -26,7 +26,7 @@ fails in CI instead of after the deploy.
 **How to enforce it:** For example, in Rails: Prosopite or Bullet set to raise, a stubbed error-tracker client that
 fails the example, and a console-log check in the browser test teardown.
 
-*Scope: Any team; the tools vary by stack.*
+_Scope: Any team; the tools vary by stack._
 
 ### Test behavior, not incidental wording or counts.
 
@@ -35,7 +35,7 @@ without catching a bug. Check the entries that matter (the first one, one that m
 Assert exact text, absence or a count when that is the behavior being protected (personal data removed, a control
 gone, a page size).
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Stub responses; expect calls only when the call is the behavior.
 
@@ -43,7 +43,7 @@ Use a stub (`allow(...).to receive` in RSpec) to supply a response, and a messag
 only when the call itself is what the test checks. Expectations on incidental calls make tests fail on harmless
 refactors.
 
-*Scope: Ruby; the same split exists in most mocking libraries.*
+_Scope: Ruby; the same split exists in most mocking libraries._
 
 ### Regenerate stored expectations locally and review every changed file.
 
@@ -51,7 +51,7 @@ Snapshots, expected images and expected documents are updated deliberately, with
 every changed file gets looked at before it's committed. CI never updates them, and nobody updates one just to make a
 test pass.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Make tests safe to run in parallel processes.
 
@@ -61,7 +61,7 @@ OS assigns. Never kill processes by name, only your own children, and never flus
 depend on order, and every process defines the same examples (don't build the list from the time, random data or the
 process number).
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Know the traps that make tests pass on one machine and fail on another.
 
@@ -75,14 +75,14 @@ process number).
 - A test that starts a subprocess cleans up its children and their resources, even when it fails.
 - Recorded HTTP interactions are replay-only on CI.
 
-*Scope: Any team; the examples come from Rails and Capybara.*
+_Scope: Any team; the examples come from Rails and Capybara._
 
 ### Restore configuration by deleting the override.
 
 Reassigning the old value leaves an override in place, which changes later tests depending on their random order.
 Remove the override (for example, `SomeController.config.delete(:setting)` in Rails) so the default applies again.
 
-*Scope: Rails; the idea applies to any framework with layered configuration.*
+_Scope: Rails; the idea applies to any framework with layered configuration._
 
 ### Keep one complete run of the whole suite.
 
@@ -91,14 +91,14 @@ packages and file set that production has. Don't make it skip jobs to save time 
 failures that caching and test selection hide. Choose its schedule from the risk and the capacity you have. Locally,
 run the checks the change needs with the concurrency your repository supports, and write that down in your AGENTS.md.
 
-*Scope: CI.*
+_Scope: CI._
 
 ### When a coverage or contract test fails, add the missing input.
 
 A test that checks every route, column or file is covered fails because something new isn't. Add what's missing; don't
 loosen the test.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Leave files alone during a long local test run.
 
@@ -106,4 +106,4 @@ Frameworks that reload code locally pick up files you edit mid-run, and later, u
 Rerun with the same seed, without editing, before chasing those failures. A background run writing to a file buffers
 its output, so judge its progress by CPU and memory.
 
-*Scope: Rails and other frameworks that reload code in tests; the idea applies widely.*
+_Scope: Rails and other frameworks that reload code in tests; the idea applies widely._

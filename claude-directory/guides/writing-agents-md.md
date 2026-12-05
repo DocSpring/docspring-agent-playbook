@@ -57,14 +57,14 @@ read its AGENTS.md. Add any new nested AGENTS.md to this list in the same PR.
 List every store your team uses and what goes in each, so agents and people put a fact in one place and look for it
 there:
 
-| Store | What goes there |
-| --- | --- |
-| AGENTS.md files | Rules and pitfalls for the code next to them. A rule you learn goes in the nearest one, in the same pull request. |
-| A docs directory (`internal_docs/`) | Longer references and runbooks whose commands change with the code, updated in the same pull requests |
-| The wiki | Policies, the reasons behind decisions, product and customer context |
-| Pull requests | The record of each change: description, review, QA results |
-| The tracker | Open work |
-| A search tool, if you have one | Searches all of the above at once: use it before grepping widely or asking |
+| Store                               | What goes there                                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| AGENTS.md files                     | Rules and pitfalls for the code next to them. A rule you learn goes in the nearest one, in the same pull request. |
+| A docs directory (`internal_docs/`) | Longer references and runbooks whose commands change with the code, updated in the same pull requests             |
+| The wiki                            | Policies, the reasons behind decisions, product and customer context                                              |
+| Pull requests                       | The record of each change: description, review, QA results                                                        |
+| The tracker                         | Open work                                                                                                         |
+| A search tool, if you have one      | Searches all of the above at once: use it before grepping widely or asking                                        |
 
 Add one rule to the map: don't leave anything the team needs only in a temp directory or in a personal AI tool's
 memory. A rule saved only in one person's agent memory never reaches their teammates' agents.

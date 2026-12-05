@@ -14,23 +14,23 @@ repository before you adopt it.
 
 ## What's here
 
-| Folder | What it is |
-| --- | --- |
-| [`principles/`](principles/) | The engineering rules behind everything else, each with its reason and how to enforce it |
-| [`templates/root-AGENTS.md`](templates/root-AGENTS.md) | A root AGENTS.md to copy and fill in |
-| [`templates/nested/`](templates/nested/) | Example AGENTS.md files for directories: database, tests, public API, background jobs, UI, CI and more |
-| [`guides/`](guides/) | How to write AGENTS.md files and skills that agents actually follow |
-| [`skills/`](skills/) | Workflow skills that read your tracker, CI and test setup from your AGENTS.md |
+| Folder                                       | What it is                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`principles/`](principles/)                 | The engineering rules behind everything else, each with its reason and how to enforce it               |
+| [`templates/root-AGENTS.md`](templates/root-AGENTS.md) | A root AGENTS.md to copy and fill in                                                                   |
+| [`templates/nested/`](templates/nested/)     | Example AGENTS.md files for directories: database, tests, public API, background jobs, UI, CI and more |
+| [`guides/`](guides/)                         | How to write AGENTS.md files and skills that agents actually follow                                    |
+| [`skills/`](skills/)                         | Workflow skills that read your tracker, CI and test setup from your AGENTS.md                          |
 
 ## Skills
 
-| Skill | Use it when |
-| --- | --- |
-| [`story-kickoff`](skills/story-kickoff/) | Starting a ticket. Investigates before any code is written: checks the ticket's claims against the code, maps callers, stored data and the contracts others rely on, and writes a plan in which every regression test states how it fails today. |
-| [`pr-review`](skills/pr-review/) | Reviewing a pull request, or your own branch before you open one. Plans focus areas, investigates them with read-only investigators, keeps every piece of evidence in a review folder, and works through the findings with you; nothing is fixed or posted until you approve it. |
-| [`fix-ci`](skills/fix-ci/) | CI is red or a PR has review comments. Waits for the whole pipeline, fixes every failure and valid comment in one push, resolves the threads its fixes addressed, and repeats until green. |
-| [`ui-qa-pass`](skills/ui-qa-pass/) | A branch changes what people see. QAs the changed screens in the states, themes and widths that matter for the change, fixes what it finds with before and after shots, and reports what it tested, what it didn't, and the decisions left for you. |
-| [`session-wrap-up`](skills/session-wrap-up/) | Ending a session. Re-reads the whole transcript to find everything raised but not resolved, and proposes one list with an action for each item. |
+| Skill                                                    | Use it when                                                                                                                                                                                                                                                                      |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`story-kickoff`](skills/story-kickoff/)                 | Starting a ticket. Investigates before any code is written: checks the ticket's claims against the code, maps callers, stored data and the contracts others rely on, and writes a plan in which every regression test states how it fails today.                                 |
+| [`pr-review`](skills/pr-review/)                         | Reviewing a pull request, or your own branch before you open one. Plans focus areas, investigates them with read-only investigators, keeps every piece of evidence in a review folder, and works through the findings with you; nothing is fixed or posted until you approve it. |
+| [`fix-ci`](skills/fix-ci/)                               | CI is red or a PR has review comments. Waits for the whole pipeline, fixes every failure and valid comment in one push, resolves the threads its fixes addressed, and repeats until green.                                                                                       |
+| [`ui-qa-pass`](skills/ui-qa-pass/)                       | A branch changes what people see. QAs the changed screens in the states, themes and widths that matter for the change, fixes what it finds with before and after shots, and reports what it tested, what it didn't, and the decisions left for you.                              |
+| [`session-wrap-up`](skills/session-wrap-up/)             | Ending a session. Re-reads the whole transcript to find everything raised but not resolved, and proposes one list with an action for each item.                                                                                                                                  |
 
 This copy of the playbook, from Claude's plugin directory, leaves out `second-opinion-review`, which runs another
 agent's CLI unattended. Install the plugin from GitHub (DocSpring/docspring-agent-playbook) to get it.

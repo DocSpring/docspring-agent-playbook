@@ -21,7 +21,7 @@ drift from its source or hide a change from review.
 **When this doesn't fit:** the way you distribute requires a committed build (a package installed from Git, a GitHub
 Action). Then commit it from CI or check in CI that it matches a fresh build.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Regenerate from source with the supported command, and check the whole output.
 
@@ -32,7 +32,7 @@ timestamps, hostnames) so every run produces the same bytes.
 
 **How to enforce it:** CI runs the supported command and fails when the committed file differs.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Keep one source of truth for each rule, and parity fixtures where there are two.
 
@@ -44,7 +44,7 @@ as a customer seeing one result in a preview and another in the output.
 
 **How to enforce it:** Both test suites load the same JSON fixture of cases and fail on any case they disagree on.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Validate requests with the schema that generates the docs.
 
@@ -56,7 +56,7 @@ server accepts.
 **How to enforce it:** A test that the generator reads the validating schemas, and, where SDKs validate, a conformance
 suite that sends the same requests to the server and to each SDK and compares which ones are accepted.
 
-*Scope: Teams with public APIs.*
+_Scope: Teams with public APIs._
 
 ### Declare each setting once and derive every list from it.
 
@@ -66,7 +66,7 @@ ships silently.
 
 **How to enforce it:** A coverage check that fails when a new column or setting isn't classified in the declaration.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Write limits that have to agree down in one place.
 
@@ -74,7 +74,7 @@ When timeouts and sizes chain across systems (a request timeout, a job timeout, 
 a temp disk size), list them together with the inequalities that must hold, and say that changing one means checking the
 others. Each limit looks reasonable alone; the bug is in the relation between them.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Give retries to one side.
 
@@ -82,4 +82,4 @@ When two systems could both retry the same work, pick one owner. Give each attem
 late attempt can't overwrite a newer result, and make the change safe to roll back on either side.
 Two retrying sides multiply attempts and race each other's results.
 
-*Scope: Any team with distributed jobs.*
+_Scope: Any team with distributed jobs._

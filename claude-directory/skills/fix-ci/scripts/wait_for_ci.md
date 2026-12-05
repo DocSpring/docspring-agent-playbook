@@ -32,6 +32,7 @@ Exit status:
 Needs gh, signed in, run from inside the repository. GitHub Actions only: for another CI provider, write a watcher
 with the same exit statuses.
 """
+
 import argparse
 import json
 import subprocess
@@ -50,7 +51,10 @@ def list_runs(sha, seconds_left):
     try:
         result = subprocess.run(
             ['gh', 'run', 'list', '--commit', sha, '--limit', '200', '--json', LIST_FIELDS],
-            capture_output=True, text=True, timeout=max(1, seconds_left))
+            capture_output=True,
+            text=True,
+            timeout=max(1, seconds_left),
+        )
     except subprocess.TimeoutExpired as error:
         raise RuntimeError('gh run list ran past the deadline') from error
     if result.returncode != 0:
@@ -72,18 +76,25 @@ def describe(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--sha', help='commit to wait for (default: HEAD)')
-    parser.add_argument('--require', action='append', default=[], metavar='WORKFLOW',
-                        help='workflow name that must run and pass on this commit (repeatable)')
+    parser.add_argument(
+        '--require',
+        action='append',
+        default=[],
+        metavar='WORKFLOW',
+        help='workflow name that must run and pass on this commit (repeatable)',
+    )
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--interval', type=int, default=15)
-    parser.add_argument('--settle', type=int, default=60,
-                        help='seconds with every run finished and no new run before deciding')
-    parser.add_argument('--no-run-grace', type=int, default=180,
-                        help='seconds to wait for the first run to register')
+    parser.add_argument(
+        '--settle', type=int, default=60, help='seconds with every run finished and no new run before deciding'
+    )
+    parser.add_argument('--no-run-grace', type=int, default=180, help='seconds to wait for the first run to register')
     args = parser.parse_args()
 
-    sha = args.sha or subprocess.run(['git', 'rev-parse', 'HEAD'], check=True, capture_output=True,
-                                     text=True).stdout.strip()
+    sha = (
+        args.sha
+        or subprocess.run(['git', 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
+    )
     start = time.monotonic()
     deadline = start + args.timeout
     api_failures = 0
@@ -107,8 +118,10 @@ def main():
             if run.get('status') == 'completed' and run.get('conclusion') not in GREEN:
                 log(f"  failed: {describe(run)} {run.get('url', '')}")
         if runs and all(r.get('status') == 'completed' for r in runs):
-            log('  every visible run had finished, but the settle period had not passed or a --require workflow\n'
-                '  never ran')
+            log(
+                '  every visible run had finished, but the settle period had not passed or a --require workflow\n'
+                '  never ran'
+            )
         return 124
 
     while True:

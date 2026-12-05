@@ -1,7 +1,7 @@
 {
   "name": "docspring-agent-playbook",
   "displayName": "DocSpring Agent Playbook",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Engineering principles, AGENTS.md templates and workflow skills for coding agents: investigate a ticket before coding, review a pull request with you, get a second-opinion review, fix CI, QA every changed screen, and wrap up loose ends.",
   "author": {
     "name": "DocSpring",
@@ -12,15 +12,6 @@
   "repository": "https://github.com/DocSpring/docspring-agent-playbook",
   "supportUrl": "https://github.com/DocSpring/docspring-agent-playbook/issues",
   "license": "MIT",
-  "keywords": [
-    "agents-md",
-    "claude-code",
-    "codex",
-    "skills",
-    "code-review",
-    "ci",
-    "qa",
-    "engineering-practices"
-  ],
+  "keywords": ["agents-md", "claude-code", "codex", "skills", "code-review", "ci", "qa", "engineering-practices"],
   "privacyPolicyUrl": "https://docspring.com/privacy"
 }

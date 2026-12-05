@@ -66,19 +66,23 @@ Return only this report, filled in:
 # <Area ID>: <Area title>
 
 ## Result
+
 Status: ready | blocked | incomplete
 Examined: <base sha>..<head sha>, <snapshot ID | committed only>
 Read from: working tree | git show | clean worktree at <path>
 
 ## Coverage
+
 - <what you examined>
 
 ## Summary
+
 <reasoning and conclusions that matter>
 
 ## Candidate findings
 
 ### <Area ID>-F<NN>: <short title>
+
 Confidence: high | medium | low
 Introduced by this change: yes | no (pre-existing) | unclear
 
@@ -89,6 +93,7 @@ Trigger and impact:
 <the conditions that trigger it, and the concrete consequence>
 
 Evidence:
+
 - `path/to/file.ext:line-line`: <what the code shows>
 - `pr.diff`, <file and hunk>: <what changed>
 
@@ -96,18 +101,23 @@ Evidence against, and uncertainty:
 <what could rule it out or make it smaller>
 
 Verification:
+
 - `<exact command>`: ran, <result>; or proposed, not run: <why>
 
 ## Observations that aren't findings
+
 - <product questions, optional improvements, useful context>
 
 ## Outside this area
+
 - <one line each, for the coordinator>
 
 ## Limitations
+
 - <what you didn't check, and why>
 
 ## Questions for the coordinator
+
 - <questions that would settle something>
 ```
 

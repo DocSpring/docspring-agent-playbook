@@ -1,0 +1,3 @@
+[default.extend-words]
+# "look-alikes": commands that look read-only but write.
+alikes = "alikes"

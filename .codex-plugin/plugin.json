@@ -1,6 +1,6 @@
 {
   "name": "docspring-agent-playbook",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Engineering principles, AGENTS.md templates and workflow skills for coding agents: investigate a ticket before coding, review a pull request with you, get a second-opinion review, fix CI, QA every changed screen, and wrap up loose ends.",
   "author": {
     "name": "DocSpring",
@@ -10,16 +10,7 @@
   "homepage": "https://github.com/DocSpring/docspring-agent-playbook",
   "repository": "https://github.com/DocSpring/docspring-agent-playbook",
   "license": "MIT",
-  "keywords": [
-    "agents-md",
-    "claude-code",
-    "codex",
-    "skills",
-    "code-review",
-    "ci",
-    "qa",
-    "engineering-practices"
-  ],
+  "keywords": ["agents-md", "claude-code", "codex", "skills", "code-review", "ci", "qa", "engineering-practices"],
   "skills": "./skills/",
   "interface": {
     "displayName": "DocSpring Agent Playbook",
@@ -27,10 +18,7 @@
     "longDescription": "Engineering principles, AGENTS.md templates and workflow skills for coding agents: investigate a ticket before coding, review a pull request with you, get a second-opinion review, fix CI, QA every changed screen, and wrap up loose ends.",
     "developerName": "DocSpring",
     "category": "Coding",
-    "capabilities": [
-      "Interactive",
-      "Write"
-    ],
+    "capabilities": ["Interactive", "Write"],
     "websiteURL": "https://github.com/DocSpring/docspring-agent-playbook",
     "composerIcon": "./assets/icon.png"
   }

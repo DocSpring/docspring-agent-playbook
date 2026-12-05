@@ -9,7 +9,7 @@ The same thing looks the same on every page. When a page seems to need something
 the components and the guide) and use it everywhere, rather than styling one page. A redesign covers every variant of
 a page, and no page ships unstyled, internal tools included.
 
-*Scope: Teams with product UI.*
+_Scope: Teams with product UI._
 
 ### Use the components, and add a variant instead of restyling one.
 
@@ -19,7 +19,7 @@ reference page renders them, so agents and people can see what exists before bui
 
 **How to enforce it:** A lint rule or test that flags style overrides passed into components from views.
 
-*Scope: Teams with a component library.*
+_Scope: Teams with a component library._
 
 ### Every color comes from a token, and every pair meets its contrast minimum.
 
@@ -30,7 +30,7 @@ pair fails people with low vision. Every theme you support is first-class: it ge
 pair drops below its contrast minimum, and lint stylesheets for literal colors (for example, Stylelint's
 `color-no-hex`).
 
-*Scope: Teams with product UI.*
+_Scope: Teams with product UI._
 
 ### Design every state.
 
@@ -38,35 +38,35 @@ Hover, focus, pressed, selected, disabled, empty, loading, error, and long or wr
 mouse is reachable by keyboard, with a visible focus. An undesigned state is the one a customer screenshots in a
 support ticket.
 
-*Scope: Teams with product UI.*
+_Scope: Teams with product UI._
 
 ### Nothing moves under the pointer.
 
 Controls keep their place and size while their state changes: a selected tab doesn't get bolder, Previous and Next are
 disabled rather than hidden, and loading placeholders have the shape of the rows they stand for.
 
-*Scope: Teams with product UI.*
+_Scope: Teams with product UI._
 
 ### Follow conventions.
 
 A new screen looks like its nearest sibling in the product, and behavior follows what people already know from
 browsers and the tools they use every day. Take ideas from other products without copying their look.
 
-*Scope: Teams with product UI.*
+_Scope: Teams with product UI._
 
 ### Do what was asked, and say so early.
 
 No surprising defaults or silent substitutes: an action makes what the person chose, and a request that can't be done as
 asked gets a clear error. Tell people what you know (this step takes a minute) before the slow work starts.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Never run formatters that change rendered whitespace on templates.
 
 HTML and template formatters, and linters' autofix modes, move whitespace that the page shows. Lint templates, and fix
 findings by hand.
 
-*Scope: Teams with server-rendered templates (ERB, Jinja, Blade, Handlebars).*
+_Scope: Teams with server-rendered templates (ERB, Jinja, Blade, Handlebars)._
 
 ## Our design system, as an example
 

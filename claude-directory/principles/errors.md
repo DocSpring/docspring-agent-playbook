@@ -13,7 +13,7 @@ under `scripts/` and `spec/`, plus `Lint/SuppressedException`; in TypeScript, `n
 `no-restricted-syntax` rule on `ChainExpression`; in Python, Ruff's `S110` and `BLE001`. Give an intended rescue a
 comment saying why.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Production degrades gracefully, except when the output would be wrong.
 
@@ -25,7 +25,7 @@ pays is worse than no document.
 **How to enforce it:** Test each failure path of an output-producing job and assert that it ends in an error state
 with a message, never in a finished artifact with a blank where a value should be.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### An unknown value gets an error, not a fallback.
 
@@ -37,7 +37,7 @@ check usage first ([compatibility](compatibility.md)).
 **How to enforce it:** Validate requests against a schema with closed enums and closed objects
 (`additionalProperties: false`), in every environment.
 
-*Scope: Teams with public APIs, and any internal interface with more than one caller.*
+_Scope: Teams with public APIs, and any internal interface with more than one caller._
 
 ### Tell customer errors from your own errors.
 
@@ -47,7 +47,7 @@ alerted on. An unexpected error re-raises, so the job system retries it and the 
 counts as yours until you've decided otherwise. Alerts about customer mistakes get ignored, and then the real alerts
 get ignored with them.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Report only what someone would act on, and don't quiet alerts by lowering retries.
 
@@ -55,7 +55,7 @@ Don't lower retry counts or add report-once filters to make the error tracker qu
 customer error as one. Where an upstream outage would fail every request at once, rate-limit reports per error kind,
 and still log every occurrence.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Scheduled tasks fail loudly.
 
@@ -67,7 +67,7 @@ with work left, counted with a bounded query.
 **How to enforce it:** Monitor every scheduled task from its exit status and a maximum duration (a killed run reports
 no completion). Test that the task raises when one of its steps fails.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Retry for as long as the result is still useful, and check what a killed worker loses.
 
@@ -84,4 +84,4 @@ jobs already queued under it are stranded.
 the error state, and an alias constant in an initializer for each renamed job. Test the kill case once in staging: kill
 a worker mid-job and see what happens to the job.
 
-*Scope: Any team with background jobs.*
+_Scope: Any team with background jobs._

@@ -18,7 +18,7 @@ distribute the code.
 **When this doesn't fit:** you never distribute your software (a hosted service only). Your license policy can then be
 looser, but check it with whoever owns licensing in your organization.
 
-*Scope: Teams that distribute software or images.*
+_Scope: Teams that distribute software or images._
 
 ### Build it or use open source; no paid libraries.
 
@@ -28,14 +28,14 @@ keys in builds, and a vendor who can change terms. A paid product can be a refer
 **When this doesn't fit:** a commercial component is cheaper than the engineering it replaces and your procurement
 process covers it. Then it's a purchasing decision for a person, not something an agent adds.
 
-*Scope: Any team; a policy choice.*
+_Scope: Any team; a policy choice._
 
 ### Pin downloaded artifacts by immutable reference and hash.
 
 Model files, binaries and datasets you download at build time are pinned to a commit or release (never a branch) and
 verified against a SHA-256. Never commit model weights to the repository.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Fix a security advisory in the pull request that hits it, when the fix is small.
 
@@ -47,7 +47,7 @@ why and when to remove the ignore.
 
 **How to enforce it:** Run the audit tool in CI, and fail on stale ignore entries as well as on new advisories.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Treat shared CI caches as shared state.
 
@@ -55,7 +55,7 @@ Anything a job writes to a shared cache reaches later jobs and other branches, i
 with a dependency update. Run dependency-update branches on isolated runners or with separate caches, and never run a
 shared clone's Git hooks.
 
-*Scope: CI.*
+_Scope: CI._
 
 ### Fix bugs in your forks, and offer every fix upstream.
 
@@ -66,4 +66,4 @@ before force-pushing a rebase, so older submodule pointers stay reachable. Mark 
 greppable comment and re-apply them on every update. Offering fixes upstream is a public post: it follows the rules in
 [data-and-privacy.md](data-and-privacy.md).
 
-*Scope: Any team that forks or vendors code.*
+_Scope: Any team that forks or vendors code._

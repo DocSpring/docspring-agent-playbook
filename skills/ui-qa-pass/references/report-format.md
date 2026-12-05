@@ -24,19 +24,25 @@ Keep this order. The user's time goes to the decisions, so they come first.
 <One line on what changed for people.>
 
 ## Decisions
+
 D1. <Question>. Options: A) ..., B) .... I recommend B because .... [screenshot]
 
 ## Defaults I'll take unless you object
+
 - <Small call>, because ....
 
 ## A. <Area>
+
 ### A1. <Screen>, <state> (<width>, <theme>): <what was wrong>
+
 Fixed in `<file>`: <what changed>.
-| Before | After |
-| --- | --- |
+
+| Before                            | After                              |
+| --------------------------------- | ---------------------------------- |
 | ![A1 before: ...](a1-before.webp) | ![A1 after: ...](a1-after-R2.webp) |
 
 ## Not tested
+
 - <What>, because ....
 ```
 

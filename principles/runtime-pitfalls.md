@@ -12,7 +12,7 @@ or a file download fails now and then with "No such file or directory". Hold the
 close and unlink it; for a download, send the file's contents. Python's `NamedTemporaryFile` deletes on close and on
 collection in the same way.
 
-*Scope: Ruby, Python.*
+_Scope: Ruby, Python._
 
 ### Smoke tests delete only what they created.
 
@@ -20,7 +20,7 @@ Give a smoke test its own disposable directories and clean up only paths it made
 and on developers' machines sees whatever the environment points it at (a config or cache directory from `XDG_*` or
 `HOME`), and deleting that removes a developer's real files.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Use `SET LOCAL` behind a transaction-mode connection pooler.
 
@@ -29,7 +29,7 @@ connection, and a session-level `SET` stays on its server connection and changes
 customer's request. Use `SET LOCAL` inside a transaction. Specs usually run inside a transaction, so `SET LOCAL` takes
 effect there even where production's autocommit ignores it with only a warning: assert that a transaction is open.
 
-*Scope: Postgres.*
+_Scope: Postgres._
 
 ### Bound every production query, even a read-only one.
 
@@ -38,7 +38,7 @@ statement_timeout`). A filter on unindexed columns reads the whole table whateve
 on a filtered relation can scan to the end of the table: page on the filtered column's index. A read-only scan of a
 large table can take a production database down as surely as a write.
 
-*Scope: Postgres; the idea applies to any database.*
+_Scope: Postgres; the idea applies to any database._
 
 ### Every migration is safe for the code that's already deployed.
 
@@ -57,7 +57,7 @@ escape allowed only with a comment saying why, and a coverage check that fails a
 **When this doesn't fit:** you run every deployment yourself and declare a support window. Then use expand and
 contract: add the new column, move readers and writers to it, and drop the old one once no supported version reads it.
 
-*Scope: Rails and Postgres; the ideas apply to any migration tool.*
+_Scope: Rails and Postgres; the ideas apply to any migration tool._
 
 ### Assign a new object to a serialized attribute instead of mutating it.
 
@@ -66,7 +66,7 @@ saved, and reassigning the same mutated object can save without marking it chang
 Assign a new object (`self.data = data.merge("key" => value)`). Old rows can deserialize to legacy types: read through
 a normalizing accessor and test with a legacy row.
 
-*Scope: Rails.*
+_Scope: Rails._
 
 ### Decide what changed in `after_save`, and publish after the commit.
 
@@ -75,7 +75,7 @@ followed (some libraries save again in their own after-commit hooks). Decide wha
 the event after the commit. Writes that skip callbacks
 (`update_columns`, bulk updates) must publish explicitly.
 
-*Scope: Rails.*
+_Scope: Rails._
 
 ### Turn audit logging off per block on the current thread, never globally.
 
@@ -84,7 +84,7 @@ other requests go unaudited while it's off.
 
 **How to enforce it:** A custom lint rule that bans the global switch.
 
-*Scope: Rails, and any audit library with a global toggle.*
+_Scope: Rails, and any audit library with a global toggle._
 
 ### Don't let unrelated validations block a verified payment event.
 
@@ -94,7 +94,7 @@ event's signature, checks it belongs to the account, and validates the financial
 skips only the unrelated validations it was built to skip. Have the webhook handler re-raise unexpected errors so the
 payment provider retries.
 
-*Scope: Teams that take payments.*
+_Scope: Teams that take payments._
 
 ### Read settings through one typed config, never raw environment variables.
 
@@ -109,14 +109,14 @@ read the task's code for what it needs.
 **How to enforce it:** A lint rule that bans direct `ENV` reads outside the config, and a spec that every variable the
 code reads is declared.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Give tools an explicit worker count in containers.
 
 Containers report the host's CPU count, so a tool that sizes itself from it starts too many workers and gets killed
 for memory, often with no exit code or message. Set the worker count explicitly in CI and in production images.
 
-*Scope: CI, containers.*
+_Scope: CI, containers._
 
 ### Pin images and CI actions to immutable references.
 
@@ -127,7 +127,7 @@ skip: defaults such as garbage collection or memory settings can change.
 **How to enforce it:** A test or lint step that fails an unpinned action or image, or one action pinned to two
 different commits.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Test both sides of every exception to a protective callback.
 
@@ -136,7 +136,7 @@ quotas), test the requests that should skip it and the requests that shouldn't, 
 callback covers, including requests that meet only part of the exception's condition. Callback options combine in
 ways that don't read the way they look, and a test of the allowed path alone passes either way.
 
-*Scope: Rails, and any framework with before-action filters or middleware.*
+_Scope: Rails, and any framework with before-action filters or middleware._
 
 ### Admin forms never load whole tables.
 
@@ -146,4 +146,4 @@ render and can exhaust the web processes' memory. Use ID inputs or bounded colle
 **How to enforce it:** A spec that renders every admin form against a database with enough rows and fails on an
 unbounded query.
 
-*Scope: Rails admin frameworks (ActiveAdmin, Administrate) and similar tools elsewhere.*
+_Scope: Rails admin frameworks (ActiveAdmin, Administrate) and similar tools elsewhere._

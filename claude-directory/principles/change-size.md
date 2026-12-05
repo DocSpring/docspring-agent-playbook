@@ -33,7 +33,7 @@ ticket required it.
 **When this doesn't fit:** a change that has to roll out in steps for compatibility (expand, migrate readers, then
 contract) is one change in several pull requests. Plan the steps up front and name them in the first pull request.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### A review finding needs a trigger that can really happen.
 
@@ -56,7 +56,7 @@ wrong.
 trigger. Record the outcome on the pull request ("14 findings: 12 fixed, 2 dismissed"), so dismissed findings are
 visible rather than silently dropped.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Fix a flaky test you hit in the branch you're on.
 
@@ -65,7 +65,7 @@ the fix is small and you can show the cause. Rerunning the job gets the branch t
 find the cause, or the fix is bigger than your change, report it with the evidence (the failing runs, the seed, the
 log) and ask. Follow-up tickets for flakes rarely get done, and every flaky test teaches people to ignore red builds.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Ship a new or tightened detector with every real finding fixed.
 
@@ -80,7 +80,7 @@ check that fails a suppression comment with nothing after it.
 **When this doesn't fit:** the detector finds more than one pull request can safely change. Then fix one area at a
 time, with the detector scoped to the areas already fixed, and widen its scope in each pull request.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### When code mishandles a reasonable input, fix the code.
 
@@ -89,7 +89,7 @@ its limit, the bug is usually in whatever wrote it (a whole tool output dumped i
 Fix the writer instead of raising the cap, and set each limit by who reads the value and what helps them, not by the
 largest value already stored.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Extend the tool instead of bending the product to fit it.
 
@@ -98,7 +98,7 @@ new, extend the tool generically and keep product names out of it. Never change 
 one client language, and check what the tool really produces before deciding it can't do something. A shape chosen to
 please a tool becomes a public contract you can't take back.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ### Write settled decisions down next to the code.
 
@@ -114,4 +114,4 @@ propose it again unless you can say what has changed. Without the record, every 
   bulk deletes start invalidating the cache.
 ```
 
-*Scope: Any team.*
+_Scope: Any team._

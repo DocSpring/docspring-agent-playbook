@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""The pre-commit hook's directory build and skills check, run on what's staged rather than the working tree.
+
+Copies the index to a temporary folder, rebuilds claude-directory/ and runs scripts/check_skills there, then writes the
+rebuilt claude-directory/ back into the index. Unstaged edits are never built into the commit.
+"""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def run(*args, cwd=ROOT):
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        run('git', 'checkout-index', '--all', f'--prefix={tmp}/')
+        staged = Path(tmp)
+        run(sys.executable, 'scripts/build_directory_plugin', cwd=staged)
+        run(sys.executable, 'scripts/check_skills', cwd=staged)
+        shutil.rmtree(ROOT / 'claude-directory')
+        shutil.copytree(staged / 'claude-directory', ROOT / 'claude-directory')
+    # The working tree's claude-directory/ now matches the staged sources; stage it.
+    run('git', 'add', '--all', 'claude-directory')
+
+
+if __name__ == '__main__':
+    main()

@@ -47,3 +47,17 @@ public and meant to work for any stack, tracker and CI provider.
 - Never edit `claude-directory/` by hand. Run `scripts/build_directory_plugin` in every PR that changes a skill, the
   manifests, `CONFIGURE.md`, `principles/`, `templates/` or `guides/`, and commit the result;
   `scripts/build_directory_plugin --check` says whether it's up to date.
+
+## Checks
+
+- `mise install` installs the pinned tools (`mise.toml`), and `lefthook install` the git hooks. The pre-commit hook
+  runs the same checks as CI, and the formatters fix and stage what they change: Ruff formats the Python scripts and
+  oxfmt the Markdown, JSON, YAML and JavaScript. CI never checks formatting, only what a formatter can't fix.
+- CI (`.github/workflows/ci.yml`) runs `scripts/build_directory_plugin --check`, `scripts/check_skills` (each skill's
+  frontmatter and scripts, and one name and version in every manifest and the changelog), Ruff, oxlint, typos,
+  Betterleaks over the whole history, actionlint and zizmor on the workflows, and lychee on every link.
+- Dependabot updates the workflows' actions, each a week after its release. The scripts use only Python's standard
+  library and Node's built-ins, so there are no dependencies to audit, license-check or update.
+- Left out on purpose, because this repository is Markdown and a few short helper scripts: type checking, coverage,
+  copy-paste and dead-code detection, file length limits and rationed lint suppressions. Add them if a script grows
+  into a program.
