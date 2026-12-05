@@ -55,10 +55,10 @@ directory generates.
   - an empty environment plus an allow-list (`HOME`, `PATH`, `LANG`), so the app's secrets aren't handed to the
     command;
   - one thread for tools that would otherwise size themselves to every CPU.
-  A variable set in the container image doesn't reach a command, so pass what it needs explicitly. These are resource
-  and hygiene controls, not a security boundary: a command running as the app's user can still read its files and
-  reach its network. Tools that parse untrusted files run in a sandbox or a separate service with no access to your
-  secrets. (enforced by: <a lint rule banning other ways to start a process>)
+    A variable set in the container image doesn't reach a command, so pass what it needs explicitly. These are resource
+    and hygiene controls, not a security boundary: a command running as the app's user can still read its files and
+    reach its network. Tools that parse untrusted files run in a sandbox or a separate service with no access to your
+    secrets. (enforced by: <a lint rule banning other ways to start a process>)
 - **Pass secrets to a command in files, never as arguments.** Arguments show up in process lists and error reports.
 - **Never turn off TLS verification.** Check library defaults that skip certificate checks, and point libraries that
   ship their own CA bundle at the system's, so a CA the OS stops trusting stops being trusted everywhere.

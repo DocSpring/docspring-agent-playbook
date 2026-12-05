@@ -21,10 +21,10 @@ an edit of theirs conflicts with yours, ask. Keep it short:
 An area table in `review.md` looks like this:
 
 ```markdown
-| Area | Investigated by | Investigation | Human review | Examined head |
-| --- | --- | --- | --- | --- |
-| [A01: State transitions](areas/A01-state-transitions.md) | coordinator | ready | pending | `<sha>` |
-| [A02: Failure recovery](areas/A02-failure-recovery.md) | investigator | active | pending | `<sha>` |
+| Area                                                     | Investigated by | Investigation | Human review | Examined head |
+| -------------------------------------------------------- | --------------- | ------------- | ------------ | ------------- |
+| [A01: State transitions](areas/A01-state-transitions.md) | coordinator     | ready         | pending      | `<sha>`       |
+| [A02: Failure recovery](areas/A02-failure-recovery.md)   | investigator    | active        | pending      | `<sha>`       |
 ```
 
 ## `overview.md`: shared context
@@ -61,13 +61,13 @@ never clears notes.
 
 Track the investigation separately from the user's decisions and from posting.
 
-| Record | States |
-| --- | --- |
-| Area investigation | queued, active, paused, blocked, ready, revisiting |
-| Human area review | pending, discussing, reviewed, rereview |
-| Candidate disposition | open, accepted, dismissed, deferred |
-| Delivery | unprepared, draft, approved, posted |
-| Accepted finding's resolution | unresolved, recheck, verified, resolved |
+| Record                        | States                                             |
+| ----------------------------- | -------------------------------------------------- |
+| Area investigation            | queued, active, paused, blocked, ready, revisiting |
+| Human area review             | pending, discussing, reviewed, rereview            |
+| Candidate disposition         | open, accepted, dismissed, deferred                |
+| Delivery                      | unprepared, draft, approved, posted                |
+| Accepted finding's resolution | unresolved, recheck, verified, resolved            |
 
 - `ready` means ready for discussion, and you set it only after checking the handoff states its coverage and
   limitations. It doesn't mean the area is correct.

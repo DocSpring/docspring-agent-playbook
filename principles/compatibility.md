@@ -13,7 +13,7 @@ what supported clients do, not by whether the old behavior was intended.
 
 **How to enforce it:** Test your supported clients (the oldest and newest of each line) against the server in CI.
 
-*Scope: Teams with public APIs or integrations.*
+_Scope: Teams with public APIs or integrations._
 
 ### Count who relies on a behavior before you break it, and gate only those accounts.
 
@@ -31,7 +31,7 @@ it is a behavior change: count first.
 **How to enforce it:** Read the gate through one predicate, where a missing gate means the new rule applies, so new
 accounts and other installs need nothing.
 
-*Scope: Teams with public APIs or integrations.*
+_Scope: Teams with public APIs or integrations._
 
 ### Renames are total, and old names become aliases.
 
@@ -46,14 +46,14 @@ them all.
 **When this doesn't fit:** you can see every caller and you've declared a support window. Then remove an alias once
 no supported version sends it and your logs show nobody has used it for the whole window.
 
-*Scope: Teams with public APIs or self-hosted editions.*
+_Scope: Teams with public APIs or self-hosted editions._
 
 ### Published artifacts are immutable.
 
 A published package version, a sent email's images, a released changelog URL, a published model file, an image tag:
 never change or delete one. Write a new one. Someone has already pinned, cached or linked to it.
 
-*Scope: Any team.*
+_Scope: Any team._
 
 ## If you ship a public API
 
@@ -69,7 +69,7 @@ their own generated clients for years, so check production usage before deciding
 **How to enforce it:** Run an OpenAPI diff tool (for example, oasdiff) in CI against the published document and fail
 on breaking changes.
 
-*Scope: Teams with public APIs.*
+_Scope: Teams with public APIs._
 
 ### Writes that customers retry are safe to retry.
 
@@ -86,7 +86,7 @@ webhook can't credit an account twice.
 **How to enforce it:** Test each non-repeatable write with a duplicate request, two concurrent requests with the same
 key, and a retry after a failure, and assert one effect. Accepting the header proves nothing on its own.
 
-*Scope: Teams with public APIs.*
+_Scope: Teams with public APIs._
 
 ## If you generate SDKs
 
@@ -100,7 +100,7 @@ published document stays open.
 **How to enforce it:** In each client language's tests, include an example response with a field and an enum value the
 client has never seen, and assert it parses.
 
-*Scope: Teams with SDKs.*
+_Scope: Teams with SDKs._
 
 ### Generated signatures never change under customers' code.
 
@@ -114,7 +114,7 @@ new options on a write in its JSON body, which is one argument however many prop
 released SDK's and fails a branch that changes an existing one. An intended change goes into a new major version
 through your normal review.
 
-*Scope: Teams with generated SDKs.*
+_Scope: Teams with generated SDKs._
 
 ## If you ship code that runs on customers' pages
 
@@ -129,7 +129,7 @@ Whether a release gets an announcement is a separate decision: a dependency upda
 quietly, under its new version, and wait for the next release worth announcing. Urgent security fixes follow your
 security policy.
 
-*Scope: Teams with embeds or SDKs that run in customers' pages.*
+_Scope: Teams with embeds or SDKs that run in customers' pages._
 
 ## If you send webhooks
 
@@ -138,7 +138,7 @@ security policy.
 A webhook keeps the payload version of the API used to create it. Integrations built against the old version never see
 a change, and new payloads go only to webhooks created on the new version.
 
-*Scope: Teams with webhooks.*
+_Scope: Teams with webhooks._
 
 ## If customers run your software themselves (self-hosted)
 
@@ -153,4 +153,4 @@ upgrade from, or rolled back to.
 **When this doesn't fit:** you run every deployment yourself and declare a support window. Then use expand and
 contract: add the new column, move readers and writers to it, and drop the old one once no supported version reads it.
 
-*Scope: Teams with self-hosted editions.*
+_Scope: Teams with self-hosted editions._

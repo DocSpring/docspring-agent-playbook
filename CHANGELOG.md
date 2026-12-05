@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+
+- No change to what the skills say. Their scripts are reformatted by Ruff and their Markdown by oxfmt, which the
+  repository's git hooks now run.
+
 ## 1.0.7
 
 - The strict CSP rule in `principles/untrusted-input.md` and `templates/nested/ui.md` now says "never turns strings

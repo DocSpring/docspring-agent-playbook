@@ -19,6 +19,7 @@ Reads Claude Code transcripts (~/.claude/projects/<slug>/<session>.jsonl) and Co
 Nothing is shortened. Each item names the transcript line it came from, and a coverage summary at the end says what
 was skipped and why (unreadable lines, records the harness injected, parts this script doesn't cover).
 """
+
 import json
 import re
 import sys
@@ -165,7 +166,9 @@ def codex_messages(entries, skipped):
                     if typed is None:
                         continue
                     if (index, part) in duplicates:
-                        skipped["user messages recorded twice, as a response_item and a user_message event (printed once)"] += 1
+                        skipped[
+                            "user messages recorded twice, as a response_item and a user_message event (printed once)"
+                        ] += 1
                         continue
                     yield lineno, "user", typed
         elif entry.get("type") == "compacted":
@@ -220,7 +223,9 @@ def main():
     print("----- Coverage -----")
     print(f"Format: {'Codex' if is_codex else 'Claude Code'}. Records read: {len(entries)}. Items printed: {n}.")
     if bad:
-        print(f"Unreadable lines skipped ({len(bad)}): {', '.join(map(str, bad[:20]))}{' ...' if len(bad) > 20 else ''}")
+        print(
+            f"Unreadable lines skipped ({len(bad)}): {', '.join(map(str, bad[:20]))}{' ...' if len(bad) > 20 else ''}"
+        )
     for reason, count in sorted(skipped.items()):
         print(f"Skipped {count}: {reason}")
     if is_codex and mode in ("reports", "loose-ends"):

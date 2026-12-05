@@ -6,6 +6,7 @@ Usage: progress.py <out_dir> [--run first|recheck-N] [--last N]
 By default it shows the newest run in the folder (the latest recheck if there is one).
 The parser reads Codex's `exec --json` events; for another CLI, change summarize_event.
 """
+
 import json
 import re
 import sys
@@ -100,10 +101,13 @@ def main():
     print(f'Session: {session} (recheck with: start_review --resume {session} <repo_worktree> {out})')
 
     mcp_calls = summary['mcp_calls']
-    print(f"Commands run: {len(summary['commands'])}; MCP calls: {len(mcp_calls)}"
-          + (f" ({', '.join(sorted(set(mcp_calls)))})" if mcp_calls else ''))
+    print(
+        f"Commands run: {len(summary['commands'])}; MCP calls: {len(mcp_calls)}"
+        + (f" ({', '.join(sorted(set(mcp_calls)))})" if mcp_calls else '')
+    )
     written = sorted(
-        str(p.relative_to(out)) for p in out.rglob('*.md')
+        str(p.relative_to(out))
+        for p in out.rglob('*.md')
         if p.relative_to(out).parts[0] != 'checkout'
         and not re.fullmatch(r'(recheck-\d+-)?(recheck-)?prompt(-sent)?\.md|(recheck-\d+-)?final-message\.md', p.name)
     )

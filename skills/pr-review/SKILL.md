@@ -2,7 +2,7 @@
 name: pr-review
 description: Collaborative pull request review with a persistent review folder, independent read-only investigations of bounded focus areas, evidence-backed findings that the user adjudicates one by one, and review comments posted only after the user approves their exact text. Covers someone else's PR and a self-review of your own branch before you open one, and resumes a review after new commits without starting over. Use when the user says "review PR 123", "review this branch", "self-review before I open the PR", "continue the review", "discuss the findings" or "draft the review comments". Not for an unattended review by another model (second-opinion-review) or for fixing failing CI and review comments (fix-ci).
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # PR review

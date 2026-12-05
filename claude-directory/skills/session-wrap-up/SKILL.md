@@ -2,7 +2,7 @@
 name: session-wrap-up
 description: Sweeps a working session for loose ends before it closes. Re-reads the saved transcript from disk (Claude Code and Codex formats, including everything before a context compaction), subagent reports, review notes, the PR and the diff, lists every item that was raised but not resolved, checks the tracker for duplicates, and proposes one list with a disposition per item (fix now, ticket with a reason, comment on an existing ticket, save as a rule, drop with a reason). Acts only on what the user approves, then cleans up leftovers and a merged branch's worktree safely. Use when the user says "wrap up", "wrap up the session", "any loose ends?", "anything not in the tracker yet?", "what did we leave unfinished?", or after a feature ships. Not for reviewing a diff for bugs (use your review process).
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script `scripts/<name>`.
@@ -131,19 +131,24 @@ If nothing is outstanding, say so plainly instead of padding the list.
 
 ```markdown
 ## Fix now
+
 1. Upload dialog keeps the old filename after a failed upload. Seen in QA, area B. Goes in this branch.
 2. ★ Settings page and API disagree on the maximum key name length (64 vs 100). Which is right? I'd use 100.
 
 ## Ticket for later
+
 3. Move thumbnail generation off the web process. Needs a new queue and worker (infrastructure cost). Priority: medium.
 
 ## Comment on an existing ticket
+
 4. ENG-412 (slow exports): the investigator found the same N+1 query in the CSV path.
 
 ## Drop
+
 5. "Timezone bug" in the date picker: verified it uses the account's zone; the test that failed had a stale fixture.
 
 ## Leftovers
+
 6. Stop the dev server and the QA browser; delete the scratch credentials file in the session folder.
 ```
 

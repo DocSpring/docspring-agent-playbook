@@ -1,0 +1,30 @@
+# The same checks as CI, run on commit, in this order. Formatters and fixers write their fixes and stage them; CI
+# never checks formatting. Install the tools with `mise install`, then the hooks with `lefthook install`.
+pre-commit:
+  piped: true
+  jobs:
+    - name: ruff-format
+      glob: '{*.py,scripts/*,skills/fix-ci/scripts/wait_for_ci}'
+      run: ruff format {staged_files}
+      stage_fixed: true
+    - name: ruff
+      glob: '{*.py,scripts/*,skills/fix-ci/scripts/wait_for_ci}'
+      run: ruff check --fix {staged_files}
+      stage_fixed: true
+    - name: oxfmt
+      glob: '*.{md,json,yml,yaml,mjs}'
+      exclude: 'claude-directory/**'
+      run: oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: oxlint
+      glob: '*.{js,mjs}'
+      run: oxlint --deny-warnings {staged_files}
+    - name: typos
+      run: typos -w {staged_files}
+      stage_fixed: true
+    - name: directory-plugin
+      run: scripts/build_directory_plugin && git add claude-directory
+    - name: check-skills
+      run: scripts/check_skills
+    - name: betterleaks
+      run: betterleaks git --pre-commit --staged --redact --no-banner .

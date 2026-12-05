@@ -9,6 +9,7 @@ Everything else is copied as it is.
     scripts/build_directory_plugin           # rebuild claude-directory/
     scripts/build_directory_plugin --check   # exit 1 if claude-directory/ is out of date
 """
+
 import filecmp
 import json
 import re
@@ -23,8 +24,18 @@ OUT_NAME = 'claude-directory'
 REPO_URL = 'https://github.com/DocSpring/docspring-agent-playbook/blob/main'
 
 # What the plugin needs besides its skills: the skills refer to these as "this playbook's ..."
-COPIED = ['CONFIGURE.md', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'LICENSE', 'principles', 'templates', 'guides',
-          'assets', '.claude-plugin/plugin.json']
+COPIED = [
+    'CONFIGURE.md',
+    'README.md',
+    'CHANGELOG.md',
+    'SECURITY.md',
+    'LICENSE',
+    'principles',
+    'templates',
+    'guides',
+    'assets',
+    '.claude-plugin/plugin.json',
+]
 RENAMES = {'templates/AGENTS.md': 'templates/root-AGENTS.md'}
 ALLOWED_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.yml', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico'}
 ALLOWED_NAMES = {'LICENSE'}
@@ -43,9 +54,15 @@ DIRECTORY_EDITS = {
     'README.md': [
         (r'^\| \[`second-opinion-review`\].*\n', ''),
         (r'^- `second-opinion-review` runs your Codex CLI.*\n(?:  .*\n)*', ''),
-        (r'(^\| \[`session-wrap-up`\].*\n)\n',
-         lambda m: m.group(1) + '\n' + textwrap.fill(EXCLUDED_NOTE, width=118, break_on_hyphens=False,
-                                                     break_long_words=False) + '\n\n'),
+        (
+            r'(^\| \[`session-wrap-up`\].*\n)\n',
+            lambda m: (
+                m.group(1)
+                + '\n'
+                + textwrap.fill(EXCLUDED_NOTE, width=118, break_on_hyphens=False, break_long_words=False)
+                + '\n\n'
+            ),
+        ),
         (r'GitHub, GitHub Actions and the Codex CLI;', 'GitHub and GitHub Actions;'),
     ],
     'CONFIGURE.md': [
@@ -54,12 +71,17 @@ DIRECTORY_EDITS = {
     ],
 }
 
-SKILL_NOTE = textwrap.fill(
-    'This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script '
-    '`scripts/<name>`. Before you first run one, write the code block from its page to `scripts/<name>` in this '
-    'skill\'s folder, exactly as it is, and make it executable (`chmod +x`).',
-    width=118, break_on_hyphens=False, break_long_words=False,
-) + '\n\n'
+SKILL_NOTE = (
+    textwrap.fill(
+        'This copy of the skill carries its scripts as Markdown pages: `scripts/<name>.md` holds the script '
+        '`scripts/<name>`. Before you first run one, write the code block from its page to `scripts/<name>` in this '
+        'skill\'s folder, exactly as it is, and make it executable (`chmod +x`).',
+        width=118,
+        break_on_hyphens=False,
+        break_long_words=False,
+    )
+    + '\n\n'
+)
 
 
 def language(path: Path, text: str) -> str:
@@ -82,7 +104,9 @@ def script_page(rel: Path, text: str) -> str:
             f'Write the code block below to `scripts/{rel.name}` in this skill\'s folder, exactly as it is, and run '
             f'`chmod +x` on it before its first use. The same file is in the repository: '
             f'{REPO_URL}/{rel.as_posix()}',
-            width=118, break_on_hyphens=False, break_long_words=False,
+            width=118,
+            break_on_hyphens=False,
+            break_long_words=False,
         )
         + '\n\n'
         f'{fence}{language(rel, text)}\n{body}{fence}\n'
@@ -93,7 +117,7 @@ def add_skill_note(text: str) -> str:
     match = re.match(r'(---\n.*?\n---\n)\n?', text, re.S)
     if not match:
         raise SystemExit('A SKILL.md with scripts has no frontmatter')
-    return match.group(1) + '\n' + SKILL_NOTE + text[match.end():]
+    return match.group(1) + '\n' + SKILL_NOTE + text[match.end() :]
 
 
 def rewrite(text: str) -> str:

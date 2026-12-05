@@ -63,6 +63,7 @@ on, and stops to ask if it doesn't.
 ## Agent workflow settings
 
 ### Tracker
+
 - Tool:
 - Read a ticket:
 - Search tickets:
@@ -72,6 +73,7 @@ on, and stops to ask if it doesn't.
 - Comment on a ticket:
 
 ### Code host
+
 - Tool:
 - Find the pull request for a branch:
 - Read review threads:
@@ -79,14 +81,17 @@ on, and stops to ask if it doesn't.
 - Post a comment or review on a pull request:
 
 ### Branches
+
 - Start work on a ticket:
 - Remove a merged branch's checkout:
 
 ### Review records
+
 - Review folder root (each branch's folder is `<root>/<head-owner>/<branch>/`, see above):
 - Shared copy:
 
 ### CI
+
 - Provider:
 - Wait for the runs on a commit:
 - Required workflows and checks:
@@ -95,11 +100,13 @@ on, and stops to ask if it doesn't.
 - Usual pipeline time:
 
 ### Tests
+
 - Run one file:
 - Local concurrency:
 - Browser tests without a visible window:
 
 ### Local stack and QA
+
 - Start the app:
 - Test users and data:
 - Themes and widths to check:
@@ -107,6 +114,7 @@ on, and stops to ask if it doesn't.
 - QA reports are published to:
 
 ### Second reviewer
+
 - CLI:
 - Run during self-review:
 - Model and settings:
@@ -114,9 +122,11 @@ on, and stops to ask if it doesn't.
 - Also keep from the reviewer:
 
 ### Knowledge sources
+
 - Read-only sources an investigation may use:
 
 ### What the agent may do without asking
+
 - Commit locally:
 - Push the branch and open a PR:
 - Edit the PR description:
@@ -137,6 +147,7 @@ permissions are one team's choices, not defaults.
 ## Agent workflow settings
 
 ### Tracker
+
 - Tool: Linear
 - Read a ticket: `linear issue view <id>`
 - Search tickets: `linear issue list --search "<words>"`
@@ -146,6 +157,7 @@ permissions are one team's choices, not defaults.
 - Comment on a ticket: `linear issue comment add <id> --body ...`
 
 ### Code host
+
 - Tool: GitHub, with the `gh` CLI
 - Find the pull request for a branch: `gh pr view --json number,url`
 - Read review threads: `gh api graphql` (see skills/fix-ci)
@@ -154,15 +166,18 @@ permissions are one team's choices, not defaults.
   `gh pr review <n> --repo <owner>/<repo> --comment --body-file <file>`
 
 ### Branches
+
 - Start work on a ticket: `scripts/start_ticket <id>` (creates the branch and a worktree with its own database)
 - Remove a merged branch's checkout: `scripts/remove_worktree <path>`
 
 ### Review records
+
 - Review folder root: `~/.agent-reviews/<owner>/<repo>/` (the default; each branch's folder is
   `<root>/<head-owner>/<branch>/`, see above)
 - Shared copy: none
 
 ### CI
+
 - Provider: GitHub Actions
 - Wait for the runs on a commit: `skills/fix-ci/scripts/wait_for_ci --require CI` (copied into the repository and
   tested), then `gh pr checks <pr> --required`
@@ -172,11 +187,13 @@ permissions are one team's choices, not defaults.
 - Usual pipeline time: 8 minutes
 
 ### Tests
+
 - Run one file: `bin/test path/to/file`
 - Local concurrency: one integration or browser test file at a time; unit tests in parallel
 - Browser tests without a visible window: `HEADLESS=1`
 
 ### Local stack and QA
+
 - Start the app: `bin/dev` (it prints the URL)
 - Test users and data: `bin/seed-qa`
 - Themes and widths to check: light and dark; 1280, 768 and 375 pixels wide
@@ -184,6 +201,7 @@ permissions are one team's choices, not defaults.
 - QA reports are published to: a PR comment with images
 
 ### Second reviewer
+
 - CLI: `codex exec`
 - Run during self-review: for critical fixes or changes needing a careful review; otherwise only when asked
 - Model and settings: recorded in the review folder
@@ -192,9 +210,11 @@ permissions are one team's choices, not defaults.
 - Also keep from the reviewer: the first reviewer's review folder and session transcripts
 
 ### Knowledge sources
+
 - Read-only sources an investigation may use: the support inbox's MCP server, the error tracker's MCP server
 
 ### What the agent may do without asking
+
 - Commit locally: yes
 - Push the branch and open a PR: ask, except when running fix-ci
 - Edit the PR description: yes
