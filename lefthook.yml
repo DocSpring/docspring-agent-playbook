@@ -22,9 +22,7 @@ pre-commit:
     - name: typos
       run: typos -w {staged_files}
       stage_fixed: true
-    - name: directory-plugin
-      run: scripts/build_directory_plugin && git add claude-directory
-    - name: check-skills
-      run: scripts/check_skills
+    - name: directory-plugin-and-skills
+      run: scripts/hook_check_staged
     - name: betterleaks
       run: betterleaks git --pre-commit --staged --redact --no-banner .

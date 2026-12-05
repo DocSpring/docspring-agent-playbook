@@ -38,6 +38,8 @@ jobs:
         run: |
           actionlint
           zizmor --format=github .github/workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Links
         run: lychee --no-progress --config lychee.toml .
         env:

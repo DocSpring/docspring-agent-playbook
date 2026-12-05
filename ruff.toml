@@ -1,6 +1,6 @@
 line-length = 120
 target-version = "py39"
-include = ["scripts/build_directory_plugin", "skills/fix-ci/scripts/wait_for_ci", "**/*.py"]
+include = ["scripts/*", "skills/fix-ci/scripts/wait_for_ci", "**/*.py"]
 
 [format]
 quote-style = "preserve"

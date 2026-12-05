@@ -20,21 +20,44 @@ MANIFESTS = ['plugin.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.
 MAX_DESCRIPTION = 1024
 
 
+def unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+        return value[1:-1]
+    return value
+
+
 def frontmatter(text):
-    """The top-level and `metadata:` keys of a SKILL.md's frontmatter, as {key: value}. Nested keys are 'metadata.x'."""
-    match = re.match(r'---\n(.*?)\n---\n', text, re.S)
+    """The top-level and `metadata:` keys of a SKILL.md's frontmatter, as {key: value}. Nested keys are 'metadata.x'.
+
+    Reads the YAML that skills use: plain or quoted scalars, block scalars (`>-`, `|`) and one level of nesting.
+    """
+    match = re.match(r'---\r?\n(.*?)\r?\n---\r?\n', text, re.S)
     if not match:
         return None
     fields = {}
     parent = None
+    block = None  # The key whose block scalar's lines are being read
     for line in match.group(1).splitlines():
-        nested = re.match(r'\s+([\w-]+):\s*(.*)', line)
+        indent = len(line) - len(line.lstrip())
+        if block and (indent > block[1] or not line.strip()):
+            fields[block[0]] = (fields[block[0]] + ' ' + line.strip()).strip()
+            continue
+        block = None
+        nested = re.match(r'(\s+)([\w-]+):\s*(.*)', line)
         top = re.match(r'([\w-]+):\s*(.*)', line)
         if nested and parent:
-            fields[f'{parent}.{nested.group(1)}'] = nested.group(2).strip()
+            key, value, indent = f'{parent}.{nested.group(2)}', nested.group(3), len(nested.group(1))
         elif top:
-            parent = top.group(1) if not top.group(2).strip() else None
-            fields[top.group(1)] = top.group(2).strip()
+            key, value, indent = top.group(1), top.group(2), 0
+            parent = key if not value.strip() else None
+        else:
+            continue
+        if re.fullmatch(r'[>|][+-]?', value.strip()):
+            fields[key] = ''
+            block = (key, indent)
+        else:
+            fields[key] = unquote(value)
     return fields
 
 
@@ -58,7 +81,7 @@ def skill_problems():
             )
         if not re.fullmatch(r'\d+\.\d+\.\d+', fields.get('metadata.version', '')):
             problems.append(f'{where}: no metadata.version (semver)')
-        for script in sorted((skill_md.parent / 'scripts').glob('*')):
+        for script in sorted(p for p in (skill_md.parent / 'scripts').glob('*') if p.is_file()):
             if not os.access(script, os.X_OK) or not script.read_bytes().startswith(b'#!'):
                 problems.append(f'{script.relative_to(ROOT)}: a skill script must be executable and start with #!')
     return problems
